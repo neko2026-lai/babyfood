@@ -313,9 +313,9 @@
                         <option value="甜点">甜点</option>
                     </select>
                 </div>
-                <!-- 存量设置（针对肉、主食） -->
+                <!-- 存量设置（适用于所有食物分类） -->
                 <div class="form-group" id="stockGroup">
-                    <label>食物存量 (份) <span style="font-size:11px; font-weight:normal; color:#888;">仅肉、主食可填，留空表示刚好一顿无增减</span></label>
+                    <label>食物存量 (份) <span style="font-size:11px; font-weight:normal; color:#888;">所有食物均可填写，留空表示只记录消耗、不增减存量</span></label>
                     <input type="number" id="recipeStock" min="0" placeholder="例如：5">
                 </div>
 
@@ -419,7 +419,7 @@
                 <select id="planRecipeSelect" multiple style="height:140px;"></select>
             </div>
 
-            <!-- 动态渲染肉/主食消耗量输入区 -->
+            <!-- 动态渲染所有已选食物的消耗量输入区 -->
             <div id="planStockInputsContainer" class="stock-qty-box" style="display:none;"></div>
 
             <!-- 需求2：修改为选择食物后，如果该食物有预设配菜组合，罗列并单选 -->
@@ -1084,29 +1084,23 @@
                                 card.className = 'card clickable-plan-card'; 
                                 card.style.marginBottom = '10px';
                                 
-                                var isTargetCategory = (recipe.category === '肉' || recipe.category === '主食');
                                 var stockBadgeHtml = '';
-                                if (isTargetCategory) {
-                                    if (recipe.stock !== null && recipe.stock !== undefined) {
-                                        stockBadgeHtml = recipe.stock > 0 ? `<span class="badge-stock">库存: ${recipe.stock}份</span>` : `<span class="badge-nostock">无库存</span>`;
-                                    }
+                                if (recipe.stock !== null && recipe.stock !== undefined) {
+                                    stockBadgeHtml = recipe.stock > 0 ? `<span class="badge-stock">库存: ${recipe.stock}份</span>` : `<span class="badge-nostock">无库存</span>`;
                                 }
 
-                                var stockInfoHtml = '';
-                                if (isTargetCategory) {
-                                    var currentUsed = pItem.usedQty !== null && pItem.usedQty !== undefined ? pItem.usedQty : '';
-                                    var currStockDisplay = (recipe.stock !== null && recipe.stock !== undefined) ? `${recipe.stock} 份` : '未设置';
-                                    stockInfoHtml = `
-                                        <div class="plan-stock-info" onclick="event.stopPropagation();">
-                                            <span>📦 剩余存量: <b>${currStockDisplay}</b></span>
-                                            <div style="display:flex; align-items:center; gap:4px;">
-                                                <label>本次消耗:</label>
-                                                <input type="number" class="stock-input-sm plan-used-input" min="1" value="${currentUsed}" placeholder="数量"> 份
-                                                <button class="btn btn-sm btn-outline btn-save-qty" style="padding:2px 6px;">更新</button>
-                                            </div>
+                                var currentUsed = pItem.usedQty !== null && pItem.usedQty !== undefined ? pItem.usedQty : '';
+                                var currStockDisplay = (recipe.stock !== null && recipe.stock !== undefined) ? `${recipe.stock} 份` : '未设置';
+                                var stockInfoHtml = `
+                                    <div class="plan-stock-info" onclick="event.stopPropagation();">
+                                        <span>📦 剩余存量: <b>${currStockDisplay}</b></span>
+                                        <div style="display:flex; align-items:center; gap:4px;">
+                                            <label>本次消耗:</label>
+                                            <input type="number" class="stock-input-sm plan-used-input" min="1" value="${currentUsed}" placeholder="数量"> 份
+                                            <button class="btn btn-sm btn-outline btn-save-qty" style="padding:2px 6px;">更新</button>
                                         </div>
-                                    `;
-                                }
+                                    </div>
+                                `;
 
                                 // 需求3：排餐计划列表展示选中的配菜组合信息
                                 var sideDishHtml = '';
@@ -1131,41 +1125,39 @@
                                     openRecipeDetailModal(recipe);
                                 });
 
-                                if (isTargetCategory) {
-                                    var saveBtn = card.querySelector('.btn-save-qty');
-                                    var qtyInput = card.querySelector('.plan-used-input');
-                                    saveBtn.addEventListener('click', function(e) {
-                                        e.stopPropagation();
-                                        var newQtyVal = qtyInput.value.trim();
-                                        if (!newQtyVal || parseInt(newQtyVal) <= 0) {
-                                            alert("请输入有效消耗数量（必须大于0）！");
+                                var saveBtn = card.querySelector('.btn-save-qty');
+                                var qtyInput = card.querySelector('.plan-used-input');
+                                saveBtn.addEventListener('click', function(e) {
+                                    e.stopPropagation();
+                                    var newQtyVal = qtyInput.value.trim();
+                                    if (!newQtyVal || parseInt(newQtyVal) <= 0) {
+                                        alert("请输入有效消耗数量（必须大于0）！");
+                                        return;
+                                    }
+                                    var newQty = parseInt(newQtyVal);
+                                    var oldQty = pItem.usedQty || 0;
+                                    var diff = newQty - oldQty;
+
+                                    if (recipe.stock !== null && recipe.stock !== undefined) {
+                                        if (recipe.stock - diff < 0) {
+                                            alert(`⚠️ 库存不足！当前库存 ${recipe.stock} 份，无法修改消耗为 ${newQty} 份。`);
                                             return;
                                         }
-                                        var newQty = parseInt(newQtyVal);
-                                        var oldQty = pItem.usedQty || 0;
-                                        var diff = newQty - oldQty;
+                                        recipe.stock -= diff;
+                                    }
 
-                                        if (recipe.stock !== null && recipe.stock !== undefined) {
-                                            if (recipe.stock - diff < 0) {
-                                                alert(`⚠️ 库存不足！当前库存 ${recipe.stock} 份，无法修改消耗为 ${newQty} 份。`);
-                                                return;
-                                            }
-                                            recipe.stock -= diff;
-                                        }
-
-                                        pItem.usedQty = newQty;
-                                        saveData();
-                                        renderDailyMeal();
-                                        renderRecipes();
-                                    });
-                                }
+                                    pItem.usedQty = newQty;
+                                    saveData();
+                                    renderDailyMeal();
+                                    renderRecipes();
+                                });
 
                                 var removeBtn = document.createElement('button');
                                 removeBtn.className = 'btn btn-sm btn-secondary'; removeBtn.style.marginTop = '10px'; removeBtn.style.color = '#ff4d4f'; removeBtn.innerText = '移除此食物';
                                 (function(targetIdx, targetRecipe, targetItem) {
                                     removeBtn.addEventListener('click', function(e) {
                                         e.stopPropagation();
-                                        if (targetRecipe && (targetRecipe.category === '肉' || targetRecipe.category === '主食')) {
+                                        if (targetRecipe) {
                                             if (targetItem.usedQty && targetRecipe.stock !== null && targetRecipe.stock !== undefined) {
                                                 targetRecipe.stock += targetItem.usedQty;
                                             }
@@ -1198,10 +1190,8 @@
                 var badgesContainer = document.getElementById('detailRecipeBadges');
                 var catBadge = recipe.category ? `<span class="badge-cat">${recipe.category}</span>` : '';
                 var stockBadge = '';
-                if (recipe.category === '肉' || recipe.category === '主食') {
-                    if (recipe.stock !== null && recipe.stock !== undefined) {
-                        stockBadge = recipe.stock > 0 ? `<span class="badge-stock">库存: ${recipe.stock}份</span>` : `<span class="badge-nostock">无库存</span>`;
-                    }
+                if (recipe.stock !== null && recipe.stock !== undefined) {
+                    stockBadge = recipe.stock > 0 ? `<span class="badge-stock">库存: ${recipe.stock}份</span>` : `<span class="badge-nostock">无库存</span>`;
                 }
                 var eatenInfo = getEatenTimeInfo(recipe.id);
                 var eatenBadge = `<span class="badge-time">🕒 最近食用: ${eatenInfo.text}</span>`;
@@ -1340,7 +1330,7 @@
 
                 recipeSel.innerHTML = filteredRecipes.map(r => {
                     var isSelected = selectedRecipeIds.includes(r.id) ? 'selected' : '';
-                    var stockInfo = (r.category === '肉' || r.category === '主食') ? (r.stock !== null && r.stock !== undefined ? ` [存: ${r.stock}份]` : '') : '';
+                    var stockInfo = r.stock !== null && r.stock !== undefined ? ` [存: ${r.stock}份]` : '';
                     var eatenInfo = getEatenTimeInfo(r.id);
                     var eatenStr = ` [上次吃: ${eatenInfo.text}]`;
 
@@ -1348,7 +1338,7 @@
                 }).join('');
             }
 
-            // 渲染排餐弹窗中肉/主食类食物的消耗量输入文本框
+            // 渲染排餐弹窗中所有已选食物的消耗量输入文本框
             function renderModalStockInputs() {
                 var container = document.getElementById('planStockInputsContainer');
                 container.innerHTML = '';
@@ -1356,7 +1346,7 @@
                 var targetItems = currentModalPlanItems.map(item => {
                     var r = recipes.find(rec => rec.id === item.recipeId);
                     return { planItem: item, recipe: r };
-                }).filter(o => o.recipe && (o.recipe.category === '肉' || o.recipe.category === '主食'));
+                }).filter(o => o.recipe);
 
                 if (targetItems.length === 0) {
                     container.style.display = 'none';
@@ -1366,7 +1356,7 @@
                 container.style.display = 'block';
                 var headerTitle = document.createElement('div');
                 headerTitle.style.cssText = 'font-weight:bold; font-size:12px; margin-bottom:8px; color:#3370FF;';
-                headerTitle.innerText = '🍖 扣减库存设置 (肉 / 主食类)：';
+                headerTitle.innerText = '📦 食物消耗与库存设置：';
                 container.appendChild(headerTitle);
 
                 targetItems.forEach(obj => {
@@ -1508,7 +1498,7 @@
                 for (var i = 0; i < currentModalPlanItems.length; i++) {
                     var item = currentModalPlanItems[i];
                     var recipe = recipes.find(r => r.id === item.recipeId);
-                    if (recipe && (recipe.category === '肉' || recipe.category === '主食')) {
+                    if (recipe) {
                         if (item.usedQty === null || item.usedQty === undefined || isNaN(item.usedQty) || item.usedQty <= 0) {
                             alert(`⚠️ 请输入【${recipe.name}】的本次消耗份数！`);
                             return;
@@ -1530,7 +1520,7 @@
                 var oldItems = (datePlans[dateStr] && datePlans[dateStr][meal]) ? datePlans[dateStr][meal] : [];
                 oldItems.forEach(oldItem => {
                     var r = recipes.find(rec => rec.id === oldItem.recipeId);
-                    if (r && (r.category === '肉' || r.category === '主食')) {
+                    if (r) {
                         if (oldItem.usedQty && r.stock !== null && r.stock !== undefined) {
                             r.stock += oldItem.usedQty;
                         }
@@ -1539,7 +1529,7 @@
 
                 currentModalPlanItems.forEach(newItem => {
                     var r = recipes.find(rec => rec.id === newItem.recipeId);
-                    if (r && (r.category === '肉' || r.category === '主食')) {
+                    if (r) {
                         if (newItem.usedQty && r.stock !== null && r.stock !== undefined) {
                             r.stock -= newItem.usedQty;
                         }
@@ -1565,13 +1555,8 @@
             });
 
             document.getElementById('recipeCategory').addEventListener('change', function() {
-                var cat = this.value;
                 var stockGrp = document.getElementById('stockGroup');
-                if (cat === '肉' || cat === '主食') {
-                    stockGrp.style.display = 'block';
-                } else {
-                    stockGrp.style.display = 'none';
-                }
+                stockGrp.style.display = 'block';
             });
 
             // 需求1：食谱编辑弹窗中动态渲染与操作配菜组合列表
@@ -1631,7 +1616,7 @@
                     document.getElementById('recipeIngredients').value = recipeToEdit.ingredients;
                     document.getElementById('recipeSteps').value = recipeToEdit.steps;
 
-                    stockGrp.style.display = (cat === '肉' || cat === '主食') ? 'block' : 'none';
+                    stockGrp.style.display = 'block';
                     renderRecipeSideComboInputs(recipeToEdit.sideComboList || []);
                 } else {
                     document.getElementById('recipeModalTitle').innerText = "📝 新增食谱";
@@ -1661,10 +1646,8 @@
                             '<div class="steps-text">' + r.steps + '</div>' : '';
 
                         var stockBadge = '';
-                        if (r.category === '肉' || r.category === '主食') {
-                            if (r.stock !== null && r.stock !== undefined) {
-                                stockBadge = r.stock > 0 ? `<span class="badge-stock">存量: ${r.stock}份</span>` : `<span class="badge-nostock">无库存</span>`;
-                            }
+                        if (r.stock !== null && r.stock !== undefined) {
+                            stockBadge = r.stock > 0 ? `<span class="badge-stock">存量: ${r.stock}份</span>` : `<span class="badge-nostock">无库存</span>`;
                         }
 
                         var eatenInfo = getEatenTimeInfo(r.id);
@@ -1728,7 +1711,7 @@
                 var editId = document.getElementById('recipeEditId').value;
                 var categoryVal = document.getElementById('recipeCategory').value;
                 var stockInputVal = document.getElementById('recipeStock').value.trim();
-                var stockVal = (categoryVal === '肉' || categoryVal === '主食') ? (stockInputVal !== '' ? parseInt(stockInputVal) : null) : null;
+                var stockVal = stockInputVal !== '' ? parseInt(stockInputVal) : null;
 
                 // 收集预设配菜组合
                 var comboInputs = document.querySelectorAll('.recipe-side-combo-input');
