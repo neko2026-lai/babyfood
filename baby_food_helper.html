@@ -122,6 +122,20 @@
         /* 可点击排餐卡片交互手势 */
         .clickable-plan-card { cursor: pointer; transition: transform 0.1s ease; }
         .clickable-plan-card:active { transform: scale(0.99); }
+        .inventory-filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+        .inventory-filters[hidden] { display:none; }
+        .inventory-filter { border:1px solid #E5E5EA; border-radius:20px; padding:8px 12px; background:#fff; color:#666; font-size:13px; cursor:pointer; }
+        .inventory-filter[aria-pressed="true"] { background:var(--primary-light); border-color:var(--primary); color:#C54736; font-weight:600; }
+        .batch-editor, .batch-summary { background:#F8F9FA; border-radius:10px; padding:10px; margin:10px 0; font-size:12px; line-height:1.7; }
+        .batch-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+        .batch-fields input { min-width:0; }
+        .batch-editor-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+        .batch-summary-row + .batch-summary-row { border-top:1px dashed #DDD; margin-top:5px; padding-top:5px; }
+        .batch-expired { color:#C53939; }
+        .batch-soon { color:#A65E00; }
+        .batch-note { color:#666; font-size:12px; line-height:1.6; }
+        .stock-item-row > span { min-width:0; overflow-wrap:anywhere; }
+        .stock-item-row { flex-wrap:wrap; gap:6px; }
     </style>
 </head>
 <body>
@@ -176,6 +190,10 @@
 
     <!-- 2. 食谱灵感库页 -->
     <main id="recipeView" class="view">
+        <div class="inventory-filters" id="inventoryFilters" aria-label="库存与期限筛选">
+            <button type="button" class="inventory-filter" id="filterExpiring" aria-pressed="false" hidden></button>
+            <button type="button" class="inventory-filter" id="filterInStock" aria-pressed="false" hidden>有库存食物</button>
+        </div>
         <div class="search-filter-box">
             <div class="search-box">
                 🔍 <input type="text" id="searchInput" placeholder="搜索食材（如：胡萝卜、猪肝）...">
@@ -315,8 +333,11 @@
                 </div>
                 <!-- 存量设置（适用于所有食物分类） -->
                 <div class="form-group" id="stockGroup">
-                    <label>食物存量 (份) <span style="font-size:11px; font-weight:normal; color:#888;">所有食物均可填写，留空表示只记录消耗、不增减存量</span></label>
-                    <input type="number" id="recipeStock" min="0" placeholder="例如：5">
+                    <label for="recipeStock">食物总存量（份，自动汇总）</label>
+                    <input type="number" id="recipeStock" min="0" readonly placeholder="未设置库存">
+                    <p class="batch-note">总存量为各批次剩余存量之和，含过期批次；过期库存不会自动清零。未添加批次时可保持不管理库存。</p>
+                    <div id="recipeBatchList"></div>
+                    <button type="button" class="btn btn-sm btn-secondary" id="btnAddBatch">＋ 添加备餐批次 / 食用期限</button>
                 </div>
 
                 <!-- 需求1：添加预设配菜组合功能 -->
@@ -432,6 +453,119 @@
         </div>
     </div>
 
+    <script id="batchInventoryLogic">
+        // 纯库存逻辑：不访问网络；所有排餐修改先在副本校验成功后再提交。
+        var BatchInventory = (function() {
+            function clone(value) { return JSON.parse(JSON.stringify(value)); }
+            function day(value) {
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return NaN;
+                var time = Date.parse(value + 'T00:00:00Z');
+                return Number.isFinite(time) && new Date(time).toISOString().slice(0,10) === value ? time / 86400000 : NaN;
+            }
+            function quantity(value, positive) {
+                return typeof value === 'number' && Number.isSafeInteger(value) && value >= (positive ? 1 : 0);
+            }
+            function sum(recipe) {
+                recipe.stock = recipe.batches.length ? recipe.batches.reduce((n,b) => n + b.stock, 0) : (recipe.stock == null ? null : 0);
+                return recipe.stock;
+            }
+            function normalizeRecipe(recipe) {
+                if (!Array.isArray(recipe.batches)) {
+                    recipe.batches = [];
+                    if (recipe.stock != null) {
+                        if (!quantity(recipe.stock, false)) throw new Error('【' + recipe.name + '】存量须为非负整数。');
+                        recipe.batches.push({ id:'legacy-' + recipe.id, startDate:'', endDate:'', stock:recipe.stock, legacy:true });
+                    }
+                }
+                var ids = new Set();
+                recipe.batches.forEach(function(b) {
+                    if (!b.id || ids.has(b.id)) throw new Error('批次编号缺失或重复。');
+                    ids.add(b.id);
+                    if (!quantity(b.stock, false)) throw new Error('批次存量须为非负整数。');
+                    b.startDate = b.startDate || ''; b.endDate = b.endDate || '';
+                    if (b.startDate || b.endDate) {
+                        if (!Number.isFinite(day(b.startDate)) || !Number.isFinite(day(b.endDate)) || b.endDate < b.startDate) throw new Error('批次食用期限无效：结束日期不能早于开始日期。');
+                    } else if (!b.legacy) { throw new Error('新批次必须填写开始日期和结束日期。'); }
+                });
+                sum(recipe);
+                return recipe;
+            }
+            function normalizeItem(item, recipe) {
+                if (!Array.isArray(item.batchAllocations)) {
+                    var legacy = recipe && recipe.batches.find(b => b.id === 'legacy-' + recipe.id);
+                    item.batchAllocations = legacy && quantity(item.usedQty, true) ? [{ batchId:legacy.id, qty:item.usedQty, startDate:legacy.startDate, endDate:legacy.endDate }] : [];
+                }
+                item.batchAllocations.forEach(function(a) {
+                    if (!a.batchId || !quantity(a.qty, true)) throw new Error('排餐批次扣减记录无效。');
+                });
+                return item;
+            }
+            function hydrate(recipes, plans) {
+                recipes.forEach(normalizeRecipe);
+                Object.keys(plans).forEach(d => Object.keys(plans[d]).forEach(m => {
+                    plans[d][m].forEach(item => normalizeItem(item, recipes.find(r => r.id === item.recipeId)));
+                }));
+            }
+            function eligible(batch, date) {
+                return batch.stock > 0 && (!batch.startDate && !batch.endDate || batch.startDate <= date && date <= batch.endDate);
+            }
+            function sortedAvailable(recipe, date) {
+                return recipe.batches.filter(b => eligible(b,date)).sort((a,b) => (a.endDate || '9999-12-31').localeCompare(b.endDate || '9999-12-31') || (a.startDate || '').localeCompare(b.startDate || '') || String(a.id).localeCompare(String(b.id)));
+            }
+            function restore(recipe, item) {
+                (item.batchAllocations || []).forEach(function(a) {
+                    var batch = recipe.batches.find(b => b.id === a.batchId);
+                    if (!batch) {
+                        batch = { id:a.batchId, startDate:a.startDate || '', endDate:a.endDate || '', stock:0, legacy:!a.startDate && !a.endDate };
+                        recipe.batches.push(batch);
+                    }
+                    batch.stock += a.qty;
+                });
+                sum(recipe);
+            }
+            function consume(recipe, qty, date) {
+                if (!quantity(qty,true)) throw new Error('请输入【' + recipe.name + '】大于 0 的整数消耗份数。');
+                if (!Number.isFinite(day(date))) throw new Error('请选择有效的排餐日期。');
+                if (recipe.stock == null) return [];
+                var batches = sortedAvailable(recipe,date);
+                var available = batches.reduce((n,b) => n + b.stock,0);
+                if (available < qty) throw new Error('【' + recipe.name + '】在 ' + date + ' 可用库存仅 ' + available + ' 份，需要 ' + qty + ' 份。过期或尚未开始的批次不可用于该日排餐。');
+                var remaining = qty, allocations = [];
+                batches.forEach(function(b) {
+                    if (!remaining) return;
+                    var take = Math.min(remaining,b.stock);
+                    b.stock -= take; remaining -= take;
+                    allocations.push({ batchId:b.id, qty:take, startDate:b.startDate, endDate:b.endDate });
+                });
+                sum(recipe);
+                return allocations;
+            }
+            function transaction(recipes, oldItems, newItems, date) {
+                var draft = clone(recipes), items = clone(newItems);
+                oldItems.forEach(item => { var r = draft.find(r => r.id === item.recipeId); if (r) restore(r,item); });
+                items.forEach(item => {
+                    var r = draft.find(r => r.id === item.recipeId);
+                    if (!r) throw new Error('食谱已不存在，请重新选择食物。');
+                    item.batchAllocations = consume(r,item.usedQty,date);
+                });
+                return { recipes:draft, items:items };
+            }
+            function expiring(recipe, today) {
+                return recipe.batches.some(b => { var remaining = day(b.endDate) - day(today); return b.stock > 0 && remaining >= 0 && remaining <= 3; });
+            }
+            function remainingText(recipe, date) {
+                if (recipe.stock == null) return '未设期限';
+                if (recipe.stock <= 0) return '无库存';
+                var available = sortedAvailable(recipe,date);
+                if (available.length) return available[0].endDate ? '剩余 ' + (day(available[0].endDate) - day(date)) + ' 天' : '未设期限';
+                var stocked = recipe.batches.filter(b => b.stock > 0);
+                var expired = stocked.some(b => b.endDate && b.endDate < date);
+                var future = stocked.some(b => b.startDate > date);
+                return expired && future ? '该日无可用批次（过期 / 尚未开始）' : expired ? '已过期' : '尚未开始';
+            }
+            return { clone:clone, day:day, quantity:quantity, sum:sum, normalizeRecipe:normalizeRecipe, normalizeItem:normalizeItem, hydrate:hydrate, eligible:eligible, sortedAvailable:sortedAvailable, restore:restore, consume:consume, transaction:transaction, expiring:expiring, remainingText:remainingText };
+        })();
+    </script>
     <script>
         const SUPABASE_URL = 'https://iqjjsjtdnwynqczhpsvy.supabase.co'; 
         const SUPABASE_KEY = 'sb_publishable_uDDODisk3Mn6KArPRgHvqA_rPYZRq4v';
@@ -458,6 +592,8 @@
 
             // 临时记录排餐弹窗中已选食谱及其消耗量和选中的配菜组合
             var currentModalPlanItems = []; // [{ recipeId: number, usedQty: number|null, selectedSideCombo: string }]
+            var filterExpiring = false, filterInStock = false;
+            var recipeEditorTracked = false;
 
             function getFormattedDate(dateObj) {
                 var y = dateObj.getFullYear();
@@ -468,6 +604,98 @@
 
             var todayStr = getFormattedDate(new Date());
             var currentSelectedDate = todayStr;
+
+            function escapeHtml(value) {
+                return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+            }
+
+            function batchSummaryHtml(recipe) {
+                if (!recipe.batches.length) return '';
+                var today = getFormattedDate(new Date());
+                return '<div class="batch-summary"><b>📅 食用期限 / 批次剩余存量</b>' + recipe.batches.map(function(b,index) {
+                    var days = BatchInventory.day(b.endDate) - BatchInventory.day(today);
+                    var status = !b.endDate ? '未设期限的旧批次' : days < 0 ? '已过期' : b.startDate > today ? '尚未开始' : '剩余 ' + days + ' 天';
+                    if (b.stock === 0) status += ' · 已用完';
+                    var cls = b.endDate && days < 0 ? ' batch-expired' : b.stock > 0 && days >= 0 && days <= 3 ? ' batch-soon' : '';
+                    return '<div class="batch-summary-row' + cls + '">批次 ' + (index + 1) + '：' + (b.endDate ? escapeHtml(b.startDate) + ' ～ ' + escapeHtml(b.endDate) : '未设置日期') + '<br>剩余 ' + b.stock + ' 份 · ' + status + '</div>';
+                }).join('') + '</div>';
+            }
+
+            function refreshInventoryFilters() {
+                var today = getFormattedDate(new Date());
+                var count = recipes.filter(r => BatchInventory.expiring(r,today)).length;
+                var hasStock = recipes.some(r => r.stock > 0);
+                if (!count) filterExpiring = false;
+                if (!hasStock) filterInStock = false;
+                var soon = document.getElementById('filterExpiring');
+                soon.hidden = !count;
+                soon.textContent = '即将过期 ' + count + ' 种食物';
+                soon.setAttribute('aria-pressed', String(filterExpiring));
+                var stocked = document.getElementById('filterInStock');
+                stocked.hidden = !hasStock;
+                stocked.setAttribute('aria-pressed', String(filterInStock));
+                document.getElementById('inventoryFilters').hidden = !count && !hasStock;
+            }
+
+            function batchIsReferenced(recipeId, batchId) {
+                return Object.values(datePlans).some(day => Object.values(day).some(items => items.some(item => item.recipeId === recipeId && (item.batchAllocations || []).some(a => a.batchId === batchId))));
+            }
+
+            function updateRecipeStockTotal() {
+                var inputs = Array.from(document.querySelectorAll('#recipeBatchList .batch-stock'));
+                var total = inputs.reduce((sum,input) => sum + (Number(input.value) || 0),0);
+                document.getElementById('recipeStock').value = inputs.length || recipeEditorTracked ? total : '';
+            }
+
+            function appendRecipeBatchRow(batch) {
+                var row = document.createElement('div');
+                row.className = 'batch-editor';
+                row.dataset.batchId = batch.id;
+                row.dataset.legacy = batch.legacy ? 'true' : 'false';
+                row.innerHTML = '<div class="batch-editor-head"><b>' + (batch.legacy ? '旧批次（可补充食用期限）' : '备餐批次') + '</b><button type="button" class="btn btn-sm btn-outline batch-remove">删除此批次</button></div>' +
+                    '<div class="batch-fields"><label>开始日期<input type="date" class="batch-start"></label><label>结束日期<input type="date" class="batch-end"></label>' +
+                    '<label>批次存量（剩余份数）<input type="number" class="batch-stock" min="0" step="1" required></label></div>';
+                row.querySelector('.batch-start').value = batch.startDate || '';
+                row.querySelector('.batch-end').value = batch.endDate || '';
+                row.querySelector('.batch-stock').value = batch.stock == null ? '' : batch.stock;
+                row.querySelector('.batch-start').required = !batch.legacy;
+                row.querySelector('.batch-end').required = !batch.legacy;
+                row.querySelector('.batch-stock').addEventListener('input', updateRecipeStockTotal);
+                row.querySelector('.batch-remove').addEventListener('click', function() {
+                    var recipeId = Number(document.getElementById('recipeEditId').value);
+                    if (batchIsReferenced(recipeId,batch.id)) { alert('这个批次已被排餐引用，需保留以便准确返还库存。如已用完或弃用，可将批次存量设为 0。'); return; }
+                    if (!confirm('从本次编辑中删除该批次？保存食谱后，总存量将扣除该批次剩余份数。')) return;
+                    row.remove(); updateRecipeStockTotal();
+                });
+                document.getElementById('recipeBatchList').appendChild(row);
+                updateRecipeStockTotal();
+            }
+
+            function renderRecipeBatchInputs(recipe) {
+                recipeEditorTracked = !!recipe && recipe.stock != null;
+                document.getElementById('recipeBatchList').innerHTML = '';
+                (recipe ? recipe.batches : []).forEach(appendRecipeBatchRow);
+                updateRecipeStockTotal();
+            }
+
+            function readRecipeBatches() {
+                return Array.from(document.querySelectorAll('#recipeBatchList .batch-editor')).map(function(row) {
+                    var stock = row.querySelector('.batch-stock').value.trim();
+                    var batch = { id:row.dataset.batchId, startDate:row.querySelector('.batch-start').value, endDate:row.querySelector('.batch-end').value, stock:stock === '' ? NaN : Number(stock), legacy:row.dataset.legacy === 'true' };
+                    BatchInventory.normalizeRecipe({ name:'当前食物', stock:0, batches:[batch] });
+                    return batch;
+                });
+            }
+
+            // 编辑某餐时，把该餐已经预扣的库存加入可用预览；其他餐的预扣不返还。
+            function planPreviewRecipe(recipe) {
+                var draft = BatchInventory.clone(recipe);
+                var date = document.getElementById('planDateSelect').value;
+                var meal = document.getElementById('planMealSelect').value;
+                var oldItems = datePlans[date] && datePlans[date][meal] || [];
+                oldItems.filter(item => item.recipeId === recipe.id).forEach(item => BatchInventory.restore(draft,item));
+                return draft;
+            }
 
             // 💡 辅助计算函数：获取某种食物最近一次食用的天数信息（忽略未来日期的排餐）
             function getEatenTimeInfo(recipeId) {
@@ -504,6 +732,7 @@
             }
 
             async function saveData() {
+                BatchInventory.hydrate(recipes,datePlans);
                 localStorage.setItem('baby_user_sync_key', userId);
                 
                 if (!supabaseClient) {
@@ -581,7 +810,8 @@
                                     return {
                                         recipeId: item.recipeId,
                                         usedQty: item.usedQty !== undefined ? item.usedQty : null,
-                                        selectedSideCombo: combo
+                                        selectedSideCombo: combo,
+                                        batchAllocations: item.batchAllocations
                                     };
                                 });
                             });
@@ -613,6 +843,7 @@
             }
 
             function refreshUI() {
+                BatchInventory.hydrate(recipes,datePlans);
                 updateBabyAgeDisplay();
                 renderWeekPills();
                 renderRecipes();
@@ -640,7 +871,7 @@
             // 📊 导出 CSV
             document.getElementById('btnExportCSV').addEventListener('click', function() {
                 var csvRows = [];
-                csvRows.push(['记录类型', '日期/分类', '餐次/新食材', '食谱/内容', '食材用量', '消耗/存量/配菜'].map(escapeCSV).join(','));
+                csvRows.push(['记录类型', '日期/分类', '餐次/新食材', '食谱/内容', '食材用量', '消耗/存量/配菜', '批次数据（请勿手动修改）'].map(escapeCSV).join(','));
 
                 Object.keys(datePlans).forEach(function(dStr) {
                     var dayPlan = datePlans[dStr];
@@ -652,7 +883,7 @@
                                 if (recipe) {
                                     var usedStr = (pItem.usedQty !== null && pItem.usedQty !== undefined) ? ('消耗:' + pItem.usedQty + '份') : '-';
                                     var sideStr = pItem.selectedSideCombo ? ('配菜:' + pItem.selectedSideCombo) : '';
-                                    csvRows.push(['排餐计划', dStr, meal, recipe.name, recipe.ingredients, usedStr + ' ' + sideStr].map(escapeCSV).join(','));
+                                    csvRows.push(['排餐计划', dStr, meal, recipe.name, recipe.ingredients, usedStr + ' ' + sideStr, JSON.stringify({ version:2, recipeId:recipe.id, selectedSideCombo:pItem.selectedSideCombo || '', batchAllocations:pItem.batchAllocations || [] })].map(escapeCSV).join(','));
                                 }
                             });
                         }
@@ -666,7 +897,7 @@
                 recipes.forEach(function(r) {
                     var stockStr = (r.stock !== null && r.stock !== undefined) ? ('存量:' + r.stock + '份') : '无库存设置';
                     var comboStr = (r.sideComboList && r.sideComboList.length > 0) ? ('预设配菜:[' + r.sideComboList.join('; ') + ']') : '';
-                    csvRows.push(['食谱库', r.category || '未分类', '-', r.name, r.ingredients, stockStr + ' | ' + comboStr + ' | ' + (r.steps || '')].map(escapeCSV).join(','));
+                    csvRows.push(['食谱库', r.category || '未分类', '-', r.name, r.ingredients, stockStr + ' | ' + comboStr + ' | ' + (r.steps || ''), JSON.stringify({ version:2, recipeId:r.id, batches:r.batches, stock:r.stock, sideComboList:r.sideComboList || [], steps:r.steps || '' })].map(escapeCSV).join(','));
                 });
 
                 summaries.forEach(function(s) {
@@ -707,11 +938,18 @@
                 var newVaccines = [];
                 var newSummaries = [];
 
+                // 先读食谱再读排餐，确保批次编号与对应食谱一致；兼容旧六列 CSV。
+                var rows = lines.slice(1);
+                var recipeRows = rows.filter(row => row[0].trim() === '食谱库');
+                lines = [lines[0]].concat(recipeRows, rows.filter(row => row[0].trim() !== '食谱库'));
+                if (!recipeRows.length && rows.some(row => row[0].trim() === '排餐计划')) newRecipes = BatchInventory.clone(recipes);
+
                 for (var i = 1; i < lines.length; i++) {
                     var row = lines[i];
                     if (row.length < 6) continue;
                     var type = row[0].trim();
                     var col1 = row[1].trim(); var col2 = row[2].trim(); var col3 = row[3].trim(); var col4 = row[4].trim(); var col5 = row[5].trim();
+                    var batchData = row[6] && row[6].trim() ? JSON.parse(row[6]) : null;
 
                     if (type === '食谱库') {
                         var stockVal = null;
@@ -727,14 +965,17 @@
                                 combos = comboMatch[1].split('; ').map(x => x.trim()).filter(Boolean);
                             }
                         }
-                        newRecipes.push({ id: Date.now() + Math.floor(Math.random() * 10000), name: col3, category: col1 === '-' ? '主食' : col1, ingredients: col4, steps: stepsVal, stock: stockVal, sideComboList: combos });
+                        var importedRecipe = { id:batchData ? batchData.recipeId : Date.now() + i, name:col3, category:col1 === '-' ? '主食' : col1, ingredients:col4, steps:batchData ? batchData.steps : stepsVal, stock:batchData ? batchData.stock : stockVal, sideComboList:batchData ? batchData.sideComboList : combos };
+                        if (batchData) importedRecipe.batches = batchData.batches;
+                        newRecipes.push(importedRecipe);
                     } else if (type === '月龄小结') {
                         newSummaries.push({ stage: col1, foods: col2 === '无' ? '' : col2, notes: col5 });
                     } else if (type === '标注事项') {
                         newVaccines.push({ id: Date.now() + Math.floor(Math.random() * 10000), date: col1, note: col3 });
                     } else if (type === '排餐计划') {
                         var dStr = col1; var meal = col2; var recipeName = col3;
-                        var existingRecipe = newRecipes.find(r => r.name === recipeName) || recipes.find(r => r.name === recipeName);
+                        var existingRecipe = batchData ? newRecipes.find(r => r.id === batchData.recipeId) || recipes.find(r => r.id === batchData.recipeId) : newRecipes.find(r => r.name === recipeName) || recipes.find(r => r.name === recipeName);
+                        if (existingRecipe && !newRecipes.some(r => r.id === existingRecipe.id)) newRecipes.push(BatchInventory.clone(existingRecipe));
                         var rId = existingRecipe ? existingRecipe.id : null;
                         if (!rId) {
                             rId = Date.now() + Math.floor(Math.random() * 10000);
@@ -752,10 +993,11 @@
                         }
                         if (!newDatePlans[dStr]) newDatePlans[dStr] = {};
                         if (!newDatePlans[dStr][meal]) newDatePlans[dStr][meal] = [];
-                        newDatePlans[dStr][meal].push({ recipeId: rId, usedQty: usedQty, selectedSideCombo: selectedCombo });
+                        newDatePlans[dStr][meal].push({ recipeId:rId, usedQty:usedQty, selectedSideCombo:batchData ? batchData.selectedSideCombo : selectedCombo, batchAllocations:batchData ? batchData.batchAllocations : undefined });
                     }
                 }
 
+                BatchInventory.hydrate(newRecipes,newDatePlans);
                 if (newRecipes.length > 0) recipes = newRecipes;
                 if (Object.keys(newDatePlans).length > 0) datePlans = newDatePlans;
                 if (newVaccines.length > 0) vaccineList = newVaccines;
@@ -825,7 +1067,8 @@
                                         return {
                                             recipeId: item.recipeId,
                                             usedQty: item.usedQty !== undefined ? item.usedQty : null,
-                                            selectedSideCombo: combo
+                                            selectedSideCombo: combo,
+                                            batchAllocations: item.batchAllocations
                                         };
                                     });
                                 });
@@ -856,7 +1099,7 @@
             }
 
             document.getElementById('btnNavPlan').addEventListener('click', function() { switchTab(this, document.getElementById('planView')); });
-            document.getElementById('btnNavRecipe').addEventListener('click', function() { switchTab(this, document.getElementById('recipeView')); });
+            document.getElementById('btnNavRecipe').addEventListener('click', function() { switchTab(this, document.getElementById('recipeView')); renderRecipes(); });
             document.getElementById('btnNavSummary').addEventListener('click', function() { switchTab(this, document.getElementById('summaryView')); });
 
             document.getElementById('btnSetBirth').addEventListener('click', function() { document.getElementById('babyBirthInput').value = babyBirth; document.getElementById('birthModal').classList.add('active'); });
@@ -1130,23 +1373,18 @@
                                 saveBtn.addEventListener('click', function(e) {
                                     e.stopPropagation();
                                     var newQtyVal = qtyInput.value.trim();
-                                    if (!newQtyVal || parseInt(newQtyVal) <= 0) {
-                                        alert("请输入有效消耗数量（必须大于0）！");
+                                    if (!newQtyVal || !BatchInventory.quantity(Number(newQtyVal),true)) {
+                                        alert("请输入有效消耗数量（必须是大于0的整数）！");
                                         return;
                                     }
-                                    var newQty = parseInt(newQtyVal);
-                                    var oldQty = pItem.usedQty || 0;
-                                    var diff = newQty - oldQty;
-
-                                    if (recipe.stock !== null && recipe.stock !== undefined) {
-                                        if (recipe.stock - diff < 0) {
-                                            alert(`⚠️ 库存不足！当前库存 ${recipe.stock} 份，无法修改消耗为 ${newQty} 份。`);
-                                            return;
-                                        }
-                                        recipe.stock -= diff;
+                                    try {
+                                        var changed = Object.assign({},pItem,{ usedQty:Number(newQtyVal) });
+                                        var result = BatchInventory.transaction(recipes,[pItem],[changed],currentSelectedDate);
+                                        recipes = result.recipes;
+                                        datePlans[currentSelectedDate][meal][idx] = result.items[0];
+                                    } catch (error) {
+                                        alert('⚠️ ' + error.message); return;
                                     }
-
-                                    pItem.usedQty = newQty;
                                     saveData();
                                     renderDailyMeal();
                                     renderRecipes();
@@ -1158,9 +1396,7 @@
                                     removeBtn.addEventListener('click', function(e) {
                                         e.stopPropagation();
                                         if (targetRecipe) {
-                                            if (targetItem.usedQty && targetRecipe.stock !== null && targetRecipe.stock !== undefined) {
-                                                targetRecipe.stock += targetItem.usedQty;
-                                            }
+                                            BatchInventory.restore(targetRecipe,targetItem);
                                         }
 
                                         datePlans[currentSelectedDate][meal].splice(targetIdx, 1);
@@ -1306,7 +1542,8 @@
                 currentModalPlanItems = existingItems.map(item => ({
                     recipeId: item.recipeId,
                     usedQty: item.usedQty,
-                    selectedSideCombo: item.selectedSideCombo || ''
+                    selectedSideCombo: item.selectedSideCombo || '',
+                    batchAllocations: BatchInventory.clone(item.batchAllocations || [])
                 }));
                 
                 updatePlanRecipeOptions();
@@ -1331,10 +1568,11 @@
                 recipeSel.innerHTML = filteredRecipes.map(r => {
                     var isSelected = selectedRecipeIds.includes(r.id) ? 'selected' : '';
                     var stockInfo = r.stock !== null && r.stock !== undefined ? ` [存: ${r.stock}份]` : '';
+                    var expiryInfo = ' [' + BatchInventory.remainingText(planPreviewRecipe(r),document.getElementById('planDateSelect').value) + ']';
                     var eatenInfo = getEatenTimeInfo(r.id);
                     var eatenStr = ` [上次吃: ${eatenInfo.text}]`;
 
-                    return '<option value="' + r.id + '" ' + isSelected + '>' + r.name + ' (' + (r.category || '未分类') + ')' + stockInfo + eatenStr + '</option>';
+                    return '<option value="' + r.id + '" ' + isSelected + '>' + escapeHtml(r.name + ' (' + (r.category || '未分类') + ')' + stockInfo + expiryInfo + eatenStr) + '</option>';
                 }).join('');
             }
 
@@ -1358,6 +1596,10 @@
                 headerTitle.style.cssText = 'font-weight:bold; font-size:12px; margin-bottom:8px; color:#3370FF;';
                 headerTitle.innerText = '📦 食物消耗与库存设置：';
                 container.appendChild(headerTitle);
+                var help = document.createElement('p');
+                help.className = 'batch-note';
+                help.textContent = '期限按所选排餐日期计算，优先扣最早到期批次。编辑时，可用数包含本餐已预扣份数。';
+                container.appendChild(help);
 
                 targetItems.forEach(obj => {
                     var r = obj.recipe;
@@ -1365,13 +1607,17 @@
                     var row = document.createElement('div');
                     row.className = 'stock-item-row';
 
-                    var stockLabel = (r.stock !== null && r.stock !== undefined) ? `剩余 ${r.stock} 份` : '未设库存';
+                    var preview = planPreviewRecipe(r);
+                    var planDate = document.getElementById('planDateSelect').value;
+                    var available = BatchInventory.sortedAvailable(preview,planDate).reduce((n,b) => n + b.stock,0);
+                    var stockLabel = (r.stock !== null && r.stock !== undefined) ? `总存量 ${r.stock} 份 / 该日可用 ${available} 份` : '未设库存';
+                    stockLabel += ' · ' + BatchInventory.remainingText(preview,planDate);
                     var val = (item.usedQty !== null && item.usedQty !== undefined) ? item.usedQty : '';
 
                     row.innerHTML = `
-                        <span><b>${r.name}</b> <small style="color:#888;">(${stockLabel})</small></span>
+                        <span><b>${escapeHtml(r.name)}</b> <small style="color:#888;">(${escapeHtml(stockLabel)})</small></span>
                         <div>
-                            消耗 <input type="number" class="stock-input-sm modal-used-qty-input" min="1" data-id="${r.id}" value="${val}" placeholder="必填"> 份
+                            消耗 <input type="number" class="stock-input-sm modal-used-qty-input" min="1" step="1" data-id="${r.id}" value="${val}" placeholder="必填"> 份
                         </div>
                     `;
                     container.appendChild(row);
@@ -1383,7 +1629,7 @@
                         var item = currentModalPlanItems.find(i => i.recipeId === rId);
                         if (item) {
                             var val = this.value.trim();
-                            item.usedQty = val !== '' ? parseInt(val) : null;
+                            item.usedQty = val !== '' ? Number(val) : null;
                         }
                     });
                 });
@@ -1469,6 +1715,11 @@
                 renderModalSideDishInputs();
             });
 
+            ['planDateSelect','planMealSelect'].forEach(id => document.getElementById(id).addEventListener('change',function() {
+                syncCurrentModalSelectedRecipes();
+                updatePlanRecipeOptions(); renderModalStockInputs();
+            }));
+
             function syncCurrentModalSelectedRecipes() {
                 var recipeSel = document.getElementById('planRecipeSelect');
                 var visibleOptions = Array.from(recipeSel.options);
@@ -1495,55 +1746,18 @@
                 var dateStr = document.getElementById('planDateSelect').value;
                 var meal = document.getElementById('planMealSelect').value;
 
-                for (var i = 0; i < currentModalPlanItems.length; i++) {
-                    var item = currentModalPlanItems[i];
-                    var recipe = recipes.find(r => r.id === item.recipeId);
-                    if (recipe) {
-                        if (item.usedQty === null || item.usedQty === undefined || isNaN(item.usedQty) || item.usedQty <= 0) {
-                            alert(`⚠️ 请输入【${recipe.name}】的本次消耗份数！`);
-                            return;
-                        }
-
-                        var origItem = (datePlans[dateStr] && datePlans[dateStr][meal]) ? datePlans[dateStr][meal].find(x => x.recipeId === item.recipeId) : null;
-                        var oldUsed = origItem ? (origItem.usedQty || 0) : 0;
-                        var diff = item.usedQty - oldUsed;
-
-                        if (recipe.stock !== null && recipe.stock !== undefined) {
-                            if (recipe.stock - diff < 0) {
-                                alert(`⚠️ 【${recipe.name}】库存不足！当前库存剩余 ${recipe.stock} 份，不足以消耗 ${item.usedQty} 份。`);
-                                return;
-                            }
-                        }
-                    }
-                }
-
                 var oldItems = (datePlans[dateStr] && datePlans[dateStr][meal]) ? datePlans[dateStr][meal] : [];
-                oldItems.forEach(oldItem => {
-                    var r = recipes.find(rec => rec.id === oldItem.recipeId);
-                    if (r) {
-                        if (oldItem.usedQty && r.stock !== null && r.stock !== undefined) {
-                            r.stock += oldItem.usedQty;
-                        }
-                    }
-                });
-
-                currentModalPlanItems.forEach(newItem => {
-                    var r = recipes.find(rec => rec.id === newItem.recipeId);
-                    if (r) {
-                        if (newItem.usedQty && r.stock !== null && r.stock !== undefined) {
-                            r.stock -= newItem.usedQty;
-                        }
-                    }
-                });
+                var result;
+                try {
+                    if (!Number.isFinite(BatchInventory.day(dateStr))) throw new Error('请选择有效的排餐日期。');
+                    result = BatchInventory.transaction(recipes,oldItems,currentModalPlanItems,dateStr);
+                } catch (error) { alert('⚠️ ' + error.message); return; }
+                recipes = result.recipes;
 
                 if (!datePlans[dateStr]) datePlans[dateStr] = {};
                 
                 if (currentModalPlanItems.length > 0) {
-                    datePlans[dateStr][meal] = currentModalPlanItems.map(item => ({
-                        recipeId: item.recipeId,
-                        usedQty: item.usedQty,
-                        selectedSideCombo: item.selectedSideCombo || ''
-                    }));
+                    datePlans[dateStr][meal] = result.items;
                 } else {
                     delete datePlans[dateStr][meal];
                 }
@@ -1605,6 +1819,7 @@
             function openRecipeModal(recipeToEdit) {
                 var form = document.getElementById('recipeForm'); form.reset();
                 var stockGrp = document.getElementById('stockGroup');
+                if (recipeToEdit) BatchInventory.normalizeRecipe(recipeToEdit);
 
                 if (recipeToEdit) {
                     document.getElementById('recipeModalTitle').innerText = "✏️ 编辑食谱";
@@ -1625,11 +1840,15 @@
                     stockGrp.style.display = 'block';
                     renderRecipeSideComboInputs([]);
                 }
+                renderRecipeBatchInputs(recipeToEdit);
                 document.getElementById('recipeModal').classList.add('active');
             }
 
             // 渲染食谱灵感列表
             function renderRecipes() {
+                recipes.forEach(BatchInventory.normalizeRecipe);
+                refreshInventoryFilters();
+                var today = getFormattedDate(new Date());
                 var query = document.getElementById('searchInput').value.toLowerCase();
                 var selectedCat = document.getElementById('categoryFilter').value;
                 var container = document.getElementById('recipeList'); container.innerHTML = '';
@@ -1638,7 +1857,9 @@
                     var matchQuery = r.name.toLowerCase().includes(query) || r.ingredients.toLowerCase().includes(query);
                     var matchCat = (selectedCat === '全部分类') || (r.category === selectedCat);
 
-                    if (matchQuery && matchCat) {
+                    var matchExpiry = !filterExpiring || BatchInventory.expiring(r,today);
+                    var matchStock = !filterInStock || r.stock > 0;
+                    if (matchQuery && matchCat && matchExpiry && matchStock) {
                         var card = document.createElement('div'); card.className = 'card';
                         
                         var stepsHtml = r.steps ? 
@@ -1663,6 +1884,7 @@
                         card.innerHTML = '<div class="card-header"><div class="card-title">' + r.name + '</div>' +
                                          '<div class="badge-group">' + (r.category ? '<span class="badge-cat">' + r.category + '</span>' : '') + stockBadge + eatenBadgeHtml + '</div></div>' +
                                          '<div class="ingredients-tag">' + r.ingredients.split(',').map(i => '<span class="tag">🥦 ' + i.trim() + '</span>').join('') + '</div>' +
+                                         batchSummaryHtml(r) +
                                          combosHtml +
                                          stepsHtml;
 
@@ -1704,14 +1926,16 @@
                         card.appendChild(btnGroup); container.appendChild(card);
                     }
                 });
+                if (!container.children.length) container.innerHTML = '<p class="batch-note" style="text-align:center; padding:24px;">没有符合当前筛选条件的食物</p>';
             }
 
             document.getElementById('recipeForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 var editId = document.getElementById('recipeEditId').value;
                 var categoryVal = document.getElementById('recipeCategory').value;
-                var stockInputVal = document.getElementById('recipeStock').value.trim();
-                var stockVal = stockInputVal !== '' ? parseInt(stockInputVal) : null;
+                var batches;
+                try { batches = readRecipeBatches(); } catch (error) { alert('⚠️ ' + error.message); return; }
+                var stockVal = batches.length ? batches.reduce((n,b) => n + b.stock,0) : recipeEditorTracked ? 0 : null;
 
                 // 收集预设配菜组合
                 var comboInputs = document.querySelectorAll('.recipe-side-combo-input');
@@ -1727,6 +1951,7 @@
                     ingredients: document.getElementById('recipeIngredients').value,
                     steps: document.getElementById('recipeSteps').value,
                     stock: stockVal,
+                    batches: batches,
                     sideComboList: sideComboList
                 };
 
@@ -1786,6 +2011,18 @@
 
             document.getElementById('searchInput').addEventListener('input', renderRecipes);
             document.getElementById('categoryFilter').addEventListener('change', renderRecipes);
+            document.getElementById('filterExpiring').addEventListener('click',function() { filterExpiring = !filterExpiring; renderRecipes(); });
+            document.getElementById('filterInStock').addEventListener('click',function() { filterInStock = !filterInStock; renderRecipes(); });
+            document.getElementById('btnAddBatch').addEventListener('click',function() {
+                appendRecipeBatchRow({ id:'batch-' + Date.now() + '-' + Math.random().toString(36).slice(2), startDate:getFormattedDate(new Date()), endDate:'', stock:null, legacy:false });
+            });
+            // 页面跨午夜或从后台返回时，重新按当前自然日计算到期提醒。
+            function refreshExpiryOnDateChange() {
+                var now = getFormattedDate(new Date());
+                if (now !== todayStr) { todayStr = now; renderRecipes(); }
+            }
+            document.addEventListener('visibilitychange',function() { if (!document.hidden) refreshExpiryOnDateChange(); });
+            setInterval(refreshExpiryOnDateChange,60000);
 
             // 初始化加载数据
             loadDataFromCloud();
