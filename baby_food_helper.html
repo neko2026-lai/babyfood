@@ -115,7 +115,7 @@
         .side-dish-item-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
         .side-combo-option { font-size: 13px; color: #333; display: flex; align-items: center; gap: 6px; margin-top: 4px; cursor: pointer; }
 
-        /* 食谱模态框：配菜组合输入区 */
+        /* 菜品模态框：配菜组合输入区 */
         .recipe-side-combo-box { background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; padding: 10px; margin-bottom: 14px; }
         .side-combo-input-item { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
 
@@ -136,6 +136,75 @@
         .batch-note { color:#666; font-size:12px; line-height:1.6; }
         .stock-item-row > span { min-width:0; overflow-wrap:anywhere; }
         .stock-item-row { flex-wrap:wrap; gap:6px; }
+    [hidden]{display:none!important}
+    .header-top,.vaccine-header,.calendar-nav-bar,.plan-stock-info,.card-header,.not-eaten-header,#detailRecipeBadges{flex-wrap:wrap;gap:7px}
+    .header-top>div,.backup-bar>div{display:flex;gap:6px;flex-wrap:wrap}
+    .header-top>div{margin-left:auto}
+    .search-box,.search-box input,.card-title{min-width:0}
+    .category-select{max-width:44%}
+    .modal-content{overscroll-behavior:contain;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+    .modal.active .modal-content,.card,.vaccine-item,.not-eaten-pill,.tag,.choice{overflow-wrap:anywhere}
+    body:has(.modal.active){overflow:hidden}
+    .btn-secondary,.badge-cat{color:#0c766f}
+    .badge-time{color:#935105}
+    .batch-note.empty{text-align:center;padding:20px}
+    .actions,.between,.chips,.switcher{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .between{justify-content:space-between}
+    .actions{margin-top:12px}
+    .actions .btn,.related,.steps-toggle-btn,.nav-item{min-height:34px}
+    .nav-item{justify-content:center;font-size:12px}
+    #recipeForm>div:last-child,#planModal .modal-content>div:last-child{position:sticky;bottom:0;background:white;padding:10px 0 calc(12px + env(safe-area-inset-bottom));box-shadow:0 -5px 8px #fff}
+    #planModal .modal-content,#recipeModal .modal-content{padding-bottom:0;scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+    .stock-item-row{padding-top:8px}
+    .stock-item-row>div{display:flex;align-items:center;gap:6px}
+    .side-combo-option{min-height:28px}
+    .danger{color:#bc3736}
+    .switcher{gap:4px;padding:3px;background:#e2ecfb;border-radius:10px}
+    .switcher button{flex:1;background:transparent;color:#475569;border:0;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px;white-space:nowrap}
+    .switcher button[aria-pressed=true]{background:#fff;color:#1d4ed8;box-shadow:0 1px 4px #254f8421;font-weight:600}
+    #planMode{margin-bottom:12px}
+    #planTools{display:flex;gap:8px;margin-bottom:10px}
+    #planTools select{max-width:42%}
+    #planTools input{min-width:0}
+    .choices{max-height:33vh;overflow:auto;overscroll-behavior:contain;border:1px solid #e5e7eb;border-radius:12px}
+    .choice{display:flex;align-items:center;gap:10px;padding:11px 12px;font-size:14px;cursor:pointer;min-height:44px}
+    .choice+.choice{border-top:1px solid #f0f2f4}
+    .choice:has(input:checked){background:#effbf8}
+    .choice input,.side-combo-option input{width:18px;height:18px;flex:none;accent-color:#178378}
+    .choice small{display:block;margin-top:3px;color:#64748b;line-height:1.45}
+    .chips{margin:8px 0;gap:6px}
+    .chip{background:var(--secondary-light);color:#0c716a;border:0;border-radius:10px;font-size:13px;cursor:pointer;padding:8px 10px;overflow-wrap:anywhere}
+    #relatedFilter{background:var(--primary-light);border:1px solid #ffd6cc;color:#a03a26;border-radius:12px;font-size:13px;padding:10px;margin-bottom:14px}
+    #ingredientModal{z-index:240}
+    #pickerModal{z-index:220}
+    #pickerModal .modal-content{display:flex;flex-direction:column;gap:12px}
+    #pickerModal .search-filter-box{margin:0}
+    #pickerModal .chips{max-height:14vh;overflow:auto;margin:0}
+    #pickerModal .choices{max-height:40vh;min-height:70px}
+    #pickerModal .search-box,#pickerModal .category-select{border:1px solid #ddd;box-shadow:none}
+    .combo+.combo{padding-top:10px;border-top:1px dashed #bbdfc7}
+    .note-link{display:inline-block;max-width:100%;padding:5px 9px;border-radius:7px;color:#b62040;background:#fff0f3;font-weight:600;text-decoration:none}
+    .note-link:hover{text-decoration:underline}
+    #ingredientList .card{margin-bottom:12px}
+    #ingredientList .badge-time{display:inline-block}
+    #recipeSteps{line-height:1.5}
+    @media(max-width:460px){
+      header{padding:10px 12px}
+      .header-top h1{font-size:16px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+      .sync-status{margin-left:0}
+      .header-top .btn{min-height:34px}
+      .bottom-nav{padding:6px 0 calc(10px + env(safe-area-inset-bottom))}
+      body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+      .view{padding:12px}
+      .modal-content{padding-left:14px;padding-right:14px}
+      .calendar-nav-bar>div{order:-1;width:100%;justify-content:center}
+      .calendar-nav-bar>button{flex:1}
+      .day-pill{min-width:35px;padding:6px 3px}
+      .card-header{align-items:center}
+      .card-header .badge-group{justify-content:flex-start}
+      .form-group input,.form-group textarea,.form-group select,.search-box input{font-size:16px}
+    }
+
     </style>
 </head>
 <body>
@@ -145,7 +214,7 @@
             <h1>👶 登登的辅食日记 <span class="sync-status" id="syncStatus">☁️ 准备就绪</span></h1>
             <div>
                 <button class="btn btn-sm btn-outline" id="btnSyncKey">🔑 密钥</button>
-                <button class="btn btn-sm" id="btnOpenAddRecipe">+ 记食谱</button>
+                <button class="btn btn-sm" id="btnOpenAddRecipe">＋ 菜品</button>
             </div>
         </div>
         <div class="baby-info-bar" id="btnSetBirth">
@@ -188,43 +257,36 @@
         <div id="dailyMealContent"></div>
     </main>
 
-    <!-- 2. 食谱灵感库页 -->
+    <!-- 2. 菜品灵感库页 -->
     <main id="recipeView" class="view">
         <div class="inventory-filters" id="inventoryFilters" aria-label="库存与期限筛选">
             <button type="button" class="inventory-filter" id="filterExpiring" aria-pressed="false" hidden></button>
-            <button type="button" class="inventory-filter" id="filterInStock" aria-pressed="false" hidden>有库存食物</button>
+            <button type="button" class="inventory-filter" id="filterInStock" aria-pressed="false" hidden>有库存菜品</button>
         </div>
         <div class="search-filter-box">
             <div class="search-box">
-                🔍 <input type="text" id="searchInput" placeholder="搜索食材（如：胡萝卜、猪肝）...">
+                🔍 <input type="text" id="searchInput" placeholder="搜索菜品或食材">
             </div>
             <select id="categoryFilter" class="category-select">
-                <option value="全部分类">全部分类</option>
-                <option value="主食">主食</option>
-                <option value="肉">肉</option>
-                <option value="蔬菜">蔬菜</option>
-                <option value="水果">水果</option>
-                <option value="酱">酱</option>
-                <option value="甜点">甜点</option>
             </select>
         </div>
+        <div id="relatedFilter" class="between" hidden></div>
         <div id="recipeList"></div>
     </main>
 
-    <!-- 3. 月龄小结公共页 -->
-    <main id="summaryView" class="view">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-            <h2 style="font-size:18px;">📋 各月龄辅食小结</h2>
-            <button class="btn btn-sm" id="btnOpenAddSummary">+ 记小结</button>
+    <main id="ingredientView" class="view">
+        <div class="search-filter-box">
+            <div class="search-box">🔍 <input type="search" id="ingredientSearch" placeholder="搜索食材" aria-label="搜索食材"></div>
+            <select id="ingredientFilter" class="category-select" aria-label="食材分类"></select>
         </div>
-        <div id="summaryList"></div>
+        <div id="ingredientList"></div>
     </main>
 
     <!-- 底部导航 -->
     <nav class="bottom-nav">
         <button class="nav-item active" id="btnNavPlan">📅 辅食计划</button>
-        <button class="nav-item" id="btnNavRecipe">📖 食谱灵感</button>
-        <button class="nav-item" id="btnNavSummary">📋 月龄小结</button>
+        <button class="nav-item" id="btnNavRecipe">🍱 菜品列表</button>
+        <button class="nav-item" id="btnNavIngredient">🥦 食材列表</button>
     </nav>
 
     <!-- 弹窗：同步密钥设置 -->
@@ -292,11 +354,11 @@
     <!-- 弹窗：排餐直接查看制作步骤弹窗 -->
     <div class="modal" id="recipeDetailModal">
         <div class="modal-content">
-            <h3 style="margin-bottom:6px;" id="detailRecipeName">📖 食谱详情</h3>
+            <h3 style="margin-bottom:6px;" id="detailRecipeName">📖 菜品详情</h3>
             <div style="display:flex; gap:6px; margin-bottom:12px;" id="detailRecipeBadges"></div>
             
             <div class="form-group">
-                <label>🥦 食材与用量</label>
+                <label>🥦 本餐食材</label>
                 <div id="detailRecipeIngredients" style="font-size:14px; background:#F8F9FA; padding:10px; border-radius:8px; color:#333;"></div>
             </div>
             <div class="form-group">
@@ -310,30 +372,31 @@
         </div>
     </div>
 
-    <!-- 弹窗：新增/编辑食谱 -->
+    <!-- 弹窗：新增/编辑菜品 -->
     <div class="modal" id="recipeModal">
         <div class="modal-content">
-            <h3 style="margin-bottom:14px;" id="recipeModalTitle">📝 新增食谱</h3>
+            <h3 style="margin-bottom:14px;" id="recipeModalTitle">📝 新增菜品</h3>
             <form id="recipeForm">
                 <input type="hidden" id="recipeEditId">
                 <div class="form-group">
-                    <label>食谱名称</label>
+                    <label>菜品名称</label>
                     <input type="text" id="recipeName" placeholder="例如：山药猪肉丸子" required>
                 </div>
                 <div class="form-group">
-                    <label>食谱分类</label>
+                    <label>菜品分类</label>
                     <select id="recipeCategory" required>
-                        <option value="主食">主食</option>
-                        <option value="肉">肉</option>
-                        <option value="蔬菜">蔬菜</option>
-                        <option value="水果">水果</option>
-                        <option value="酱">酱</option>
-                        <option value="甜点">甜点</option>
+
                     </select>
                 </div>
-                <!-- 存量设置（适用于所有食物分类） -->
+                <div class="form-group">
+                    <div class="between">
+                        <label>🥦 所需食材</label>
+                        <button type="button" class="btn btn-sm btn-secondary" id="chooseMain">＋ 选择食材</button>
+                    </div>
+                    <div id="mainChips" class="chips"></div>
+                </div>
                 <div class="form-group" id="stockGroup">
-                    <label for="recipeStock">食物总存量（份，自动汇总）</label>
+                    <label for="recipeStock">菜品总存量（份，自动汇总）</label>
                     <input type="number" id="recipeStock" min="0" readonly placeholder="未设置库存">
                     <p class="batch-note">总存量为各批次剩余存量之和，含过期批次；过期库存不会自动清零。未添加批次时可保持不管理库存。</p>
                     <div id="recipeBatchList"></div>
@@ -349,53 +412,54 @@
                     <div id="recipeSideComboListContainer"></div>
                 </div>
 
-                <div class="form-group">
-                    <label>食材与用量（逗号分隔）</label>
-                    <input type="text" id="recipeIngredients" placeholder="猪肉 30g, 山药 20g" required>
-                </div>
+
                 <div class="form-group">
                     <label>制作步骤</label>
-                    <textarea id="recipeSteps" placeholder="1. 蒸熟&#10;2. 打泥"></textarea>
+                    <textarea id="recipeSteps" placeholder="填写步骤，或粘贴小红书笔记分享链接"></textarea>
                 </div>
                 <div style="display:flex; gap:10px;">
                     <button type="button" class="btn btn-secondary" id="btnCancelRecipe">取消</button>
-                    <button type="submit" class="btn">保存食谱</button>
+                    <button type="submit" class="btn">保存菜品</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 弹窗：月龄小结 -->
-    <div class="modal" id="summaryModal">
+    <div class="modal" id="pickerModal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
         <div class="modal-content">
-            <h3 style="margin-bottom:14px;">📋 记录月龄小结</h3>
-            <form id="summaryForm">
-                <div class="form-group">
-                    <label>选择月龄阶段</label>
-                    <select id="summaryStage">
-                        <option value="6个月小结">6个月小结</option>
-                        <option value="7个月小结">7个月小结</option>
-                        <option value="8个月小结">8个月小结</option>
-                        <option value="9个月小结">9个月小结</option>
-                        <option value="10个月小结">10个月小结</option>
-                        <option value="11个月小结">11个月小结</option>
-                        <option value="12个月小结">12个月小结</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>解锁新食材</label>
-                    <input type="text" id="summaryNewFoods" placeholder="如：西兰花、猪肝、三文鱼">
-                </div>
-                <div class="form-group">
-                    <label>吞咽/进食状况与过敏小结</label>
-                    <textarea id="summaryNotes" placeholder="记录这个月的吞咽表现、排便情况、过敏反应等..."></textarea>
-                </div>
-                <div style="display:flex; gap:10px;">
-                    <button type="button" class="btn btn-secondary" id="btnCancelSummary">取消</button>
-                    <button type="submit" class="btn">保存小结</button>
-                </div>
-            </form>
+            <div class="between">
+                <h3 id="pickerTitle">选择食材</h3>
+                <button class="btn btn-sm btn-secondary" id="quickNew">＋ 新建食材</button>
+            </div>
+            <div class="search-filter-box">
+                <div class="search-box">🔍 <input type="search" id="pickerSearch" placeholder="搜索食材" aria-label="搜索食材名称"></div>
+                <select class="category-select" id="pickerFilter" aria-label="筛选食材分类"></select>
+            </div>
+            <div id="pickerChips" class="chips"></div>
+            <div class="choices" id="pickerChoices"></div>
+            <div style="display:flex;gap:10px">
+                <button class="btn btn-secondary" id="cancelPicker">取消</button>
+                <button class="btn" id="confirmPicker">确定</button>
+            </div>
         </div>
+    </div>
+
+    <div class="modal" id="ingredientModal" role="dialog" aria-modal="true" aria-labelledby="ingredientTitle">
+        <form class="modal-content" id="ingredientForm">
+            <h3 style="margin-bottom:14px" id="ingredientTitle">新增食材</h3>
+            <div class="form-group">
+                <label for="ingredientName">食材名称</label>
+                <input id="ingredientName" required placeholder="例如：胡萝卜" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="ingredientCategory">食材分类（选填）</label>
+                <select id="ingredientCategory"></select>
+            </div>
+            <div style="display:flex;gap:10px">
+                <button type="button" class="btn btn-secondary" id="cancelIngredient">取消</button>
+                <button type="submit" class="btn">保存食材</button>
+            </div>
+        </form>
     </div>
 
     <!-- 弹窗：安排排餐 -->
@@ -416,29 +480,16 @@
                 </select>
             </div>
             
-            <div class="form-group">
-                <label>筛选食物分类</label>
-                <select id="planCategoryFilter">
-                    <option value="全部分类">全部分类</option>
-                    <option value="主食">主食</option>
-                    <option value="肉">肉</option>
-                    <option value="蔬菜">蔬菜</option>
-                    <option value="水果">水果</option>
-                    <option value="酱">酱</option>
-                    <option value="甜点">甜点</option>
-                </select>
+            <div class="switcher" id="planMode">
+                <button id="planDish" aria-pressed="true">🍱 菜品</button>
+                <button id="planFood" aria-pressed="false">🥦 食材</button>
             </div>
-
-            <!-- 增加关键字搜索食物的输入框 -->
-            <div class="form-group">
-                <label>🔍 搜索食物名称（关键字）</label>
-                <input type="text" id="planSearchInput" placeholder="输入食物名称快速查找...">
+            <div class="form-group" id="planTools">
+                <input type="search" id="planSearchInput" placeholder="搜索菜品或食材" aria-label="搜索排餐">
+                <select id="planCategoryFilter" aria-label="筛选分类"></select>
             </div>
-
-            <div class="form-group">
-                <label>选择食谱（按住 Ctrl/Cmd 或滑动可多选食物）</label>
-                <select id="planRecipeSelect" multiple style="height:140px;"></select>
-            </div>
+            <div id="planRecipeSelect" class="choices"></div>
+            <div class="chips" id="planChips"></div>
 
             <!-- 动态渲染所有已选食物的消耗量输入区 -->
             <div id="planStockInputsContainer" class="stock-qty-box" style="display:none;"></div>
@@ -503,7 +554,7 @@
             function hydrate(recipes, plans) {
                 recipes.forEach(normalizeRecipe);
                 Object.keys(plans).forEach(d => Object.keys(plans[d]).forEach(m => {
-                    plans[d][m].forEach(item => normalizeItem(item, recipes.find(r => r.id === item.recipeId)));
+                    plans[d][m].forEach(item => !item.ingredientId && normalizeItem(item, recipes.find(r => r.id === item.recipeId)));
                 }));
             }
             function eligible(batch, date) {
@@ -544,8 +595,9 @@
                 var draft = clone(recipes), items = clone(newItems);
                 oldItems.forEach(item => { var r = draft.find(r => r.id === item.recipeId); if (r) restore(r,item); });
                 items.forEach(item => {
-                    var r = draft.find(r => r.id === item.recipeId);
-                    if (!r) throw new Error('食谱已不存在，请重新选择食物。');
+                if (item.ingredientId) return;
+                var r = draft.find(r => r.id === item.recipeId);
+                    if (!r) throw new Error('菜品已不存在，请重新选择食物。');
                     item.batchAllocations = consume(r,item.usedQty,date);
                 });
                 return { recipes:draft, items:items };
@@ -580,18 +632,178 @@
             var userId = localStorage.getItem('baby_user_sync_key') || 'default_family';
             
             var babyBirth = '';
-            // 食谱添加 sideComboList 数组支持
+            // 菜品添加 sideComboList 数组支持
             var recipes = [
-                { id: 1, name: "山药猪肉丸子", category: "肉", ingredients: "猪肉 30g, 山药 20g", steps: "1. 猪肉山药搅碎做成丸子\n2. 蒸熟", stock: 5, sideComboList: ["胡萝卜，菠菜", "胡萝卜，玉米，青菜", "香菇，玉米"] },
-                { id: 2, name: "西兰花三文鱼粥", category: "主食", ingredients: "三文鱼 25g, 西兰花 15g", steps: "1. 胚芽米煮成粥\n2. 鱼和菜切碎放入", stock: 3, sideComboList: ["南瓜泥"] }
+                { id: 1, name: "山药猪肉丸子", category: "肉", ingredients: "猪肉、山药", steps: "1. 猪肉山药搅碎做成丸子\n2. 蒸熟", stock: 5, sideComboList: ["胡萝卜，菠菜", "胡萝卜，玉米，青菜", "香菇，玉米"] },
+                { id: 2, name: "西兰花三文鱼粥", category: "主食", ingredients: "三文鱼、西兰花", steps: "1. 胚芽米煮成粥\n2. 鱼和菜切碎放入", stock: 3, sideComboList: ["南瓜泥"] }
             ];
             // datePlans 支持存储 selectedSideCombo: "胡萝卜，菠菜" 字段
             var datePlans = {};
             var vaccineList = [];
             var summaries = [];
 
-            // 临时记录排餐弹窗中已选食谱及其消耗量和选中的配菜组合
-            var currentModalPlanItems = []; // [{ recipeId: number, usedQty: number|null, selectedSideCombo: string }]
+            // 临时记录排餐弹窗中已选菜品及其消耗量和选中的配菜组合
+            const $ = id => document.getElementById(id);
+            const dishCategories = ['主食','素菜/小炒','荤菜','水果','酱','点心/甜点'];
+            const foodCategories = ['谷薯类','蔬菜类','水果类','肉禽类','水产类','蛋类','奶及奶制品','豆类及豆制品','坚果类','调味品','其他'];
+            let ingredients = [], foodMap = new Map(), relatedId = '', reminderMode = 'dish';
+            let mainDraft = [], comboDraft = [], picking, editingFood, pickerDraft = [], planMode = 'dish';
+            let latest = new Map(), associations = new Map();
+            let syncQueue = Promise.resolve(), syncVersion = 0, loading = false, loadFailed = false;
+            const copy = BatchInventory.clone;
+            const unique = arr => [...new Set(arr)];
+            const normalized = name => name.normalize('NFKC').trim().replace(/\s+/g, '').toLowerCase();
+            const newId = () => 'i-' + (globalThis.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2));
+            const foodName = id => foodMap.get(id)?.name || '未知食材';
+            const names = ids => ids.map(foodName).join('、');
+            const foodIds = r => unique([...r.ingredientIds, ...r.comboIds.flat()]);
+            const planKey = item => item.ingredientId ? 'i:' + item.ingredientId : 'r:' + item.recipeId;
+            const allItems = plans => Object.values(plans).flatMap(day => Object.values(day).flat());
+            const mealIds = item => item.ingredientId ? [item.ingredientId] : unique([...item.baseIds,...item.sideIds]);
+            function options(id, values, first) {
+                $(id).replaceChildren(...[...(first ? [new Option(first,'')] : []), ...values.map(v => new Option(v,v))]);
+            }
+            function foodOptions(id) { options(id, [...foodCategories, '未分类'], '全部分类'); }
+            foodOptions('ingredientFilter');
+            foodOptions('pickerFilter');
+            options('ingredientCategory',foodCategories,'不分类');
+            options('recipeCategory',dishCategories);
+            options('categoryFilter',['全部分类', ...dishCategories]);
+
+            // 只在迁移旧文本时去掉能识别的用量，其余疑似混合文本留给用户核对。
+            function legacyNames(text) {
+                const amount = /(?:大约|约)?\s*(?:(?:\d+(?:[./]\d+)?|[零一二两三四五六七八九十半]+)(?:\s*[-~至到]\s*[\d.]+)?\s*(?:千克|公斤|毫升|公克|大勺|小勺|汤匙|茶匙|kg|mg|ml|g|l|克|斤|两|个|只|颗|片|块|根|朵|粒|条|枚|勺|匙|杯|碗|把|棵|段|瓣|份|张|滴|撮|袋|罐|盒|包|支|小块|小把|小碗|小片|小朵|小根)(?:左右|半)?|适量|少许|少量|若干|一点点|一点)/i;
+                const before = new RegExp('^'+amount.source+'\\s*[:：]?\\s*','i');
+                const after = new RegExp('[：:\\s(×*]*'+amount.source+'\\s*\\)?$','i');
+                const parts = String(text || '').split(/[、，,；;+\n]+/);
+                return parts.map(part => {
+                    const raw = part.trim();
+                    let name = raw.normalize('NFKC').replace(/\s+/g,' ').trim();
+                    name = name.replace(after,'').replace(before,'').trim();
+                    const review = !name || /[0-9:()\/×*或]|[\u4e00-\u9fff]\s+[\u4e00-\u9fff]/.test(name);
+                    return {name:review ? raw : name, review};
+                }).filter(x => x.name && x.name !== '-');
+            }
+
+            // 云端、JSON、CSV 共用迁移入口。先在副本校验，再替换当前数据。
+            function restoreData(source) {
+                const data = copy(source);
+                if (!data || !Array.isArray(data.recipes)) throw new Error('缺少菜品列表');
+                const foods = data.ingredients || [], byName = new Map(), byId = new Map();
+                function register(f) {
+                    if (typeof f.id !== 'string' || !f.id || typeof f.name !== 'string' || !f.name.trim() || byId.has(f.id) || byName.has(normalized(f.name))) throw new Error('食材名称或编号无效或重复');
+                    f.category = f.category || '';
+                    byName.set(normalized(f.name),f);
+                    byId.set(f.id,f);
+                }
+                foods.forEach(register);
+                function migrate(text) {
+                    return unique(legacyNames(text).map(({name,review}) => {
+                        const existing = byName.get(normalized(name));
+                        if (existing) return existing.id;
+                        const f = {id:newId(),name,category:'',review};
+                        register(f);
+                        foods.push(f);
+                        return f.id;
+                    }));
+                }
+                function checked(ids) {
+                    if (!Array.isArray(ids) || ids.some(id => !byId.has(id))) throw new Error('找不到关联食材，请检查备份是否完整');
+                    return unique(ids);
+                }
+                const dishMap = new Map();
+                for (const r of data.recipes) {
+                    if (!Number.isSafeInteger(r.id) || dishMap.has(r.id) || typeof r.name !== 'string') throw new Error('菜品名称或编号异常');
+                    r.category = new Map([['肉','荤菜'],['蔬菜','素菜/小炒'],['甜点','点心/甜点']]).get(r.category) || r.category || '主食';
+                    r.ingredientIds = r.ingredientIds ? checked(r.ingredientIds) : migrate(r.ingredients);
+                    r.comboIds = (r.comboIds ? r.comboIds.map(checked) : (r.sideComboList || []).map(migrate)).filter(ids => ids.length);
+                    r.steps = String(r.steps || '');
+                    dishMap.set(r.id,r);
+                }
+                const plans = data.datePlans || {};
+                for (const [date,day] of Object.entries(plans)) {
+                    if (!Number.isFinite(BatchInventory.day(date))) throw new Error('排餐日期无效');
+                    for (const [meal,items] of Object.entries(day)) {
+                        day[meal] = (Array.isArray(items) ? items : items ? [items] : []).map(value => {
+                            const item = typeof value === 'number' ? {recipeId:value} : value;
+                            if (item.ingredientId) {
+                                checked([item.ingredientId]);
+                                return {ingredientId:item.ingredientId};
+                            }
+                            if (!Number.isSafeInteger(item.recipeId)) throw Error('无效排餐记录');
+                            const r = dishMap.get(item.recipeId);
+                            const sides = item.selectedSideCombo || (item.sideDishes || []).join('，');
+                            item.baseIds = checked(item.baseIds || r?.ingredientIds || []);
+                            item.sideIds = item.sideIds ? checked(item.sideIds) : migrate(sides);
+                            item.dishName = item.dishName || r?.name || '已删除菜品';
+                            item.usedQty ??= null;
+                            delete item.sideDishes;
+                            return item;
+                        });
+                    }
+                }
+                BatchInventory.hydrate(data.recipes,plans);
+                const vaccines = Array.isArray(data.vaccineList) ? data.vaccineList :
+                    Object.entries(data.vaccineNotes || {}).map(([date,note]) => ({id:Date.now()+Math.random(), date, note}));
+                babyBirth = data.babyBirth || '';
+                ingredients = foods;
+                recipes = data.recipes;
+                datePlans = plans;
+                vaccineList = vaccines;
+                summaries = data.summaries || [];
+                relatedId = '';
+                indexData();
+            }
+
+            function indexData() {
+                foodMap = new Map(ingredients.map(f => [f.id,f]));
+                associations = new Map(ingredients.map(f => [f.id,new Set()]));
+                for (const r of recipes) {
+                    // 兼容旧版只读名称字段。关联始终按编号判断。
+                    r.ingredients = names(r.ingredientIds);
+                    r.sideComboList = r.comboIds.map(names);
+                    for (const id of foodIds(r)) associations.get(id).add(r.id);
+                }
+                latest = new Map();
+                function record(key,date) {
+                    if (date <= todayStr && date > (latest.get(key) || '')) latest.set(key,date);
+                }
+                for (const [date,day] of Object.entries(datePlans)) {
+                    for (const item of Object.values(day).flat()) {
+                        if (!item.ingredientId) {
+                            record('r:'+item.recipeId,date);
+                            item.selectedSideCombo = names(item.sideIds);
+                        }
+                        for (const id of mealIds(item)) record('i:'+id,date);
+                    }
+                }
+            }
+            function getEatenTimeInfo(id,food=false) {
+                const date = latest.get((food ? 'i:' : 'r:') + id);
+                if (!date) return {text:'未吃过',days:Infinity};
+                const days = BatchInventory.day(todayStr) - BatchInventory.day(date);
+                const [y,m,d] = date.split('-');
+                const label = (todayStr.startsWith(y) ? '' : y+'年') + Number(m)+'月'+Number(d)+'日';
+                return {days,text:label+' · '+(days === 0 ? '今天' : days === 1 ? '昨天' : days+'天前')};
+            }
+            function payload() {
+                return {version:3,babyBirth,ingredients,recipes,datePlans,vaccineList,summaries};
+            }
+            function linkedSteps(value) {
+                const text = String(value || '');
+                const pattern = /(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:xhslink\.com|xiaohongshu\.com)\/[a-z0-9_~:/?#@!$&'()*+,;=%.-]+/gi;
+                let result = '', cursor = 0;
+                for (const match of text.matchAll(pattern)) {
+                    if (match.index && /[A-Za-z0-9_.@/:-]/.test(text[match.index-1]) && !/^https?:/i.test(match[0])) continue;
+                    const raw = match[0].replace(/[.,!;:'")]+$/g,'');
+                    const url = /^https?:\/\//i.test(raw) ? raw : 'https://'+raw;
+                    result += escapeHtml(text.slice(cursor,match.index));
+                    result += '<a class="note-link" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(url)+'" title="'+escapeHtml(raw)+'">打开小红书笔记 ↗</a>';
+                    cursor = match.index + raw.length;
+                }
+                return result + escapeHtml(text.slice(cursor));
+            }
+
             var filterExpiring = false, filterInStock = false;
             var recipeEditorTracked = false;
 
@@ -629,7 +841,7 @@
                 if (!hasStock) filterInStock = false;
                 var soon = document.getElementById('filterExpiring');
                 soon.hidden = !count;
-                soon.textContent = '即将过期 ' + count + ' 种食物';
+                soon.textContent = '即将过期 ' + count + ' 道菜品';
                 soon.setAttribute('aria-pressed', String(filterExpiring));
                 var stocked = document.getElementById('filterInStock');
                 stocked.hidden = !hasStock;
@@ -664,7 +876,7 @@
                 row.querySelector('.batch-remove').addEventListener('click', function() {
                     var recipeId = Number(document.getElementById('recipeEditId').value);
                     if (batchIsReferenced(recipeId,batch.id)) { alert('这个批次已被排餐引用，需保留以便准确返还库存。如已用完或弃用，可将批次存量设为 0。'); return; }
-                    if (!confirm('从本次编辑中删除该批次？保存食谱后，总存量将扣除该批次剩余份数。')) return;
+                    if (!confirm('从本次编辑中删除该批次？保存菜品后，总存量将扣除该批次剩余份数。')) return;
                     row.remove(); updateRecipeStockTotal();
                 });
                 document.getElementById('recipeBatchList').appendChild(row);
@@ -697,149 +909,74 @@
                 return draft;
             }
 
-            // 💡 辅助计算函数：获取某种食物最近一次食用的天数信息（忽略未来日期的排餐）
-            function getEatenTimeInfo(recipeId) {
-                var latestDateStr = null;
-
-                Object.keys(datePlans).forEach(function(dStr) {
-                    if (dStr <= todayStr) {
-                        var dayMeal = datePlans[dStr];
-                        Object.keys(dayMeal).forEach(function(m) {
-                            var items = dayMeal[m];
-                            if (Array.isArray(items) && items.some(i => i.recipeId === recipeId)) {
-                                if (!latestDateStr || dStr > latestDateStr) {
-                                    latestDateStr = dStr;
-                                }
-                            }
-                        });
-                    }
-                });
-
-                if (!latestDateStr) return { text: "未吃过", days: 999 };
-
-                var t1 = new Date(todayStr).getTime();
-                var t2 = new Date(latestDateStr).getTime();
-                var diffDays = Math.floor((t1 - t2) / (1000 * 60 * 60 * 24));
-
-                if (diffDays === 0) return { text: "今天吃过", days: 0 };
-                if (diffDays === 1) return { text: "昨天", days: 1 };
-                return { text: diffDays + "天前", days: diffDays };
-            }
 
             function updateSyncStatus(text, color) {
                 var el = document.getElementById('syncStatus');
                 if (el) { el.innerText = text; el.style.color = color || '#4ECDC4'; }
             }
 
-            async function saveData() {
-                BatchInventory.hydrate(recipes,datePlans);
-                localStorage.setItem('baby_user_sync_key', userId);
-                
-                if (!supabaseClient) {
-                    updateSyncStatus('⚠️ 未配置Key', '#ff4d4f');
-                    return;
-                }
-
-                updateSyncStatus('☁️ 保存中...', '#D97706');
-                const payload = { babyBirth, recipes, datePlans, vaccineList, summaries };
-
-                try {
-                    const { data, error } = await supabaseClient
-                        .from('baby_food_data')
-                        .upsert({ user_id: userId, data_json: payload }, { onConflict: 'user_id' });
-                    if (error) {
-                        console.error('Supabase 保存失败错误详情:', error);
-                        updateSyncStatus('❌ 保存失败', '#ff4d4f');
-                        alert("⚠️ 云端保存失败！错误原因：" + error.message);
-                    } else {
-                        updateSyncStatus('✅ 已同步云端', '#4ECDC4');
-                    }
-                } catch (e) {
-                    console.error('Save error:', e);
-                    updateSyncStatus('❌ 网络错误', '#ff4d4f');
-                }
+            function commit() {
+                saveData();
+                refreshUI();
             }
-
+            function saveData() {
+                BatchInventory.hydrate(recipes,datePlans);
+                indexData();
+                if (!supabaseClient || loading || loadFailed) {
+                    updateSyncStatus('⚠️ 未同步','#b45309');
+                    return Promise.resolve(false);
+                }
+                const record = {user_id:userId,data_json:copy(payload())};
+                const ticket = ++syncVersion;
+                updateSyncStatus('☁️ 保存中...', '#D97706');
+                syncQueue = syncQueue.then(async () => {
+                    try {
+                        const {error} = await supabaseClient.from('baby_food_data').upsert(record,{onConflict:'user_id'});
+                        if (error) throw error;
+                        if (ticket === syncVersion) updateSyncStatus('✅ 已同步云端','#14837b');
+                        return true;
+                    } catch (error) {
+                        if (ticket === syncVersion) {
+                            updateSyncStatus('❌ 保存失败','#ff4d4f');
+                            alert('云端保存失败，请导出 JSON 备份后重试。'+error.message);
+                        }
+                        return false;
+                    }
+                });
+                return syncQueue;
+            }
+            function lockViews(locked) {
+                document.querySelectorAll('.view,.bottom-nav,#btnSetBirth,#btnOpenAddRecipe').forEach(el => el.inert=locked);
+                $('btnSyncKey').disabled=loading;
+            }
             async function loadDataFromCloud() {
                 if (!supabaseClient) {
-                    updateSyncStatus('⚠️ 未配置Key', '#ff4d4f');
+                    restoreData(initialData);
+                    updateSyncStatus('⚠️ 未连接云端','#b45309');
                     refreshUI();
                     return;
                 }
-
+                loading = true;
+                lockViews(true);
                 updateSyncStatus('🔄 加载中...', '#D97706');
                 try {
-                    const { data, error } = await supabaseClient
-                        .from('baby_food_data')
-                        .select('data_json')
-                        .eq('user_id', userId)
-                        .maybeSingle();
-
-                    if (error) {
-                        console.error('Supabase 读取失败:', error);
-                        updateSyncStatus('❌ 读取报错', '#ff4d4f');
-                        alert("⚠️ 从云端获取数据失败：" + error.message);
-                    } else if (data && data.data_json) {
-                        var cData = data.data_json;
-                        babyBirth = cData.babyBirth || '';
-                        
-                        recipes = (cData.recipes || []).map(r => {
-                            if (!Array.isArray(r.sideComboList)) {
-                                r.sideComboList = [];
-                            }
-                            return r;
-                        });
-
-                        datePlans = cData.datePlans || {};
-                        
-                        // 兼容与清洗 datePlans 结构，统一转成对象数组 [{ recipeId, usedQty, selectedSideCombo }]
-                        Object.keys(datePlans).forEach(function(d) {
-                            Object.keys(datePlans[d]).forEach(function(m) {
-                                if (!Array.isArray(datePlans[d][m])) {
-                                    datePlans[d][m] = datePlans[d][m] ? [datePlans[d][m]] : [];
-                                }
-                                datePlans[d][m] = datePlans[d][m].map(item => {
-                                    if (typeof item === 'number') {
-                                        return { recipeId: item, usedQty: null, selectedSideCombo: '' };
-                                    }
-                                    var combo = item.selectedSideCombo || '';
-                                    // 兼容旧格式的数据 sideDishes 数组
-                                    if (!combo && Array.isArray(item.sideDishes) && item.sideDishes.length > 0) {
-                                        combo = item.sideDishes.join('，');
-                                    }
-                                    return {
-                                        recipeId: item.recipeId,
-                                        usedQty: item.usedQty !== undefined ? item.usedQty : null,
-                                        selectedSideCombo: combo,
-                                        batchAllocations: item.batchAllocations
-                                    };
-                                });
-                            });
-                        });
-
-                        if (cData.vaccineList && Array.isArray(cData.vaccineList)) {
-                            vaccineList = cData.vaccineList;
-                        } else if (cData.vaccineNotes && typeof cData.vaccineNotes === 'object') {
-                            vaccineList = [];
-                            Object.keys(cData.vaccineNotes).forEach(function(dKey) {
-                                vaccineList.push({ id: Date.now() + Math.random(), date: dKey, note: cData.vaccineNotes[dKey] });
-                            });
-                        } else {
-                            vaccineList = [];
-                        }
-
-                        summaries = cData.summaries || [];
-                        updateSyncStatus('✅ 云端就绪', '#4ECDC4');
-                    } else {
-                        updateSyncStatus('🆕 建立新账号数据', '#4ECDC4');
-                        saveData();
-                    }
-                } catch (e) {
-                    console.error('Load error:', e);
-                    updateSyncStatus('⚠️ 加载异常', '#D97706');
+                    await syncQueue;
+                    const {data,error} = await supabaseClient.from('baby_food_data').select('data_json').eq('user_id',userId).maybeSingle();
+                    if (error) throw error;
+                    restoreData(data?.data_json || initialData);
+                    loadFailed = false;
+                    loading = false;
+                    refreshUI();
+                    if (!data?.data_json) await saveData();
+                    else updateSyncStatus('✅ 云端就绪','#14837b');
+                } catch (error) {
+                    loadFailed = true;
+                    updateSyncStatus('❌ 读取失败','#ff4d4f');
+                    alert('读取失败，已暂停写入。请点击密钥重新拉取。'+error.message);
+                } finally {
+                    loading = false;
+                    lockViews(loadFailed);
                 }
-                
-                refreshUI();
             }
 
             function refreshUI() {
@@ -847,7 +984,7 @@
                 updateBabyAgeDisplay();
                 renderWeekPills();
                 renderRecipes();
-                renderSummaries();
+                renderIngredients();
             }
 
             // 🔑 密钥设置弹窗
@@ -868,49 +1005,56 @@
                 }
             });
 
-            // 📊 导出 CSV
-            document.getElementById('btnExportCSV').addEventListener('click', function() {
-                var csvRows = [];
-                csvRows.push(['记录类型', '日期/分类', '餐次/新食材', '食谱/内容', '食材用量', '消耗/存量/配菜', '批次数据（请勿手动修改）'].map(escapeCSV).join(','));
-
-                Object.keys(datePlans).forEach(function(dStr) {
-                    var dayPlan = datePlans[dStr];
-                    Object.keys(dayPlan).forEach(function(meal) {
-                        var pItems = dayPlan[meal];
-                        if (Array.isArray(pItems)) {
-                            pItems.forEach(function(pItem) {
-                                var recipe = recipes.find(function(r) { return r.id === pItem.recipeId; });
-                                if (recipe) {
-                                    var usedStr = (pItem.usedQty !== null && pItem.usedQty !== undefined) ? ('消耗:' + pItem.usedQty + '份') : '-';
-                                    var sideStr = pItem.selectedSideCombo ? ('配菜:' + pItem.selectedSideCombo) : '';
-                                    csvRows.push(['排餐计划', dStr, meal, recipe.name, recipe.ingredients, usedStr + ' ' + sideStr, JSON.stringify({ version:2, recipeId:recipe.id, selectedSideCombo:pItem.selectedSideCombo || '', batchAllocations:pItem.batchAllocations || [] })].map(escapeCSV).join(','));
-                                }
-                            });
+            $('btnExportCSV').onclick=()=>{
+                const rows = [['记录类型','日期/分类','餐次','名称/内容','食材','库存/配菜/步骤','备份数据 v3（请勿手动修改）']];
+                const add = (type,a,b,c,d,e,obj)=>rows.push([type,a,b,c,d,e,JSON.stringify(obj)]);
+                add('档案',babyBirth,'','','','',{babyBirth,summaries});
+                for (const f of ingredients) add('食材',f.category,'',f.name,'','',f);
+                for (const r of recipes) {
+                    const stock = r.stock == null ? '未设库存' : '存量 '+r.stock+' 份';
+                    add('菜品',r.category,'',r.name,r.ingredients,[stock,...r.sideComboList,r.steps].join(' | '),r);
+                }
+                for (const [date,day] of Object.entries(datePlans)) {
+                    for (const [meal,items] of Object.entries(day)) {
+                        for(const p of items) {
+                            const name = p.ingredientId ? foodName(p.ingredientId) : recipes.find(r=>r.id===p.recipeId)?.name || p.dishName;
+                            add('排餐计划',date,meal,name,names(mealIds(p)),[p.usedQty ? '消耗 '+p.usedQty+' 份' : '',p.selectedSideCombo].filter(Boolean).join(' | '),p);
                         }
-                    });
-                });
-
-                vaccineList.forEach(function(v) {
-                    csvRows.push(['标注事项', v.date, '疫苗/记录', v.note, '-', '-'].map(escapeCSV).join(','));
-                });
-
-                recipes.forEach(function(r) {
-                    var stockStr = (r.stock !== null && r.stock !== undefined) ? ('存量:' + r.stock + '份') : '无库存设置';
-                    var comboStr = (r.sideComboList && r.sideComboList.length > 0) ? ('预设配菜:[' + r.sideComboList.join('; ') + ']') : '';
-                    csvRows.push(['食谱库', r.category || '未分类', '-', r.name, r.ingredients, stockStr + ' | ' + comboStr + ' | ' + (r.steps || ''), JSON.stringify({ version:2, recipeId:r.id, batches:r.batches, stock:r.stock, sideComboList:r.sideComboList || [], steps:r.steps || '' })].map(escapeCSV).join(','));
-                });
-
-                summaries.forEach(function(s) {
-                    csvRows.push(['月龄小结', s.stage, s.foods || '无', '月龄小结与心得', '-', s.notes].map(escapeCSV).join(','));
-                });
-
-                var csvContent = "\uFEFF" + csvRows.join('\n');
-                var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-                var a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = '登登的辅食日记_数据_' + todayStr + '.csv';
+                    }
+                }
+                for(const v of vaccineList) add('标注事项',v.date,'',v.note,'','',v);
+                const csv = '\uFEFF'+rows.map(row=>row.map(escapeCSV).join(',')).join('\r\n');
+                const a=document.createElement('a');
+                a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+                a.download='登登的辅食日记_数据_'+todayStr+'.csv';
                 a.click();
-            });
+                setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+            };
+            function importV3(rows) {
+                const data = {recipes:[],ingredients:[],datePlans:{},vaccineList:[]};
+                let profile = false;
+                for(const [type,a,b,c,d,e,raw] of rows) {
+                    const record = JSON.parse(raw);
+                    if (type==='档案') {profile=true;data.babyBirth=record.babyBirth;data.summaries=record.summaries;}
+                    else if (type==='菜品') data.recipes.push(record);
+                    else if (type==='食材') data.ingredients.push(record);
+                    else if (type==='标注事项') data.vaccineList.push(record);
+                    else if (type==='排餐计划') {
+                        if (!Number.isFinite(BatchInventory.day(a)) || !['早餐','午餐','下午加餐','晚餐'].includes(b)) throw Error('排餐日期或餐次无效');
+                        const day = data.datePlans[a] ||= {};
+                        (day[b] ||= []).push(record);
+                    } else throw Error('未知记录类型');
+                }
+                if(!profile) throw Error('缺少档案，请使用完整的备份文件');
+                importBackup(data);
+            }
+            function importBackup(data) {
+                if (!confirm('导入将替换当前数据。确认已备份并继续吗？')) return;
+                restoreData(data);
+                commit();
+                $('fileInput').value='';
+                $('csvFileInput').value='';
+            }
 
             function escapeCSV(str) {
                 if (str === null || str === undefined) return '""';
@@ -924,21 +1068,22 @@
                 if (!file) return;
                 var reader = new FileReader();
                 reader.onload = function(evt) {
-                    try { parseCSVAndImport(evt.target.result); } catch (err) { alert("⚠️ CSV解析失败！"); }
+                    try { parseCSVAndImport(evt.target.result); } catch (err) { alert("⚠️ CSV解析失败！"+err.message); }
                 };
                 reader.readAsText(file, 'utf-8');
             });
 
             function parseCSVAndImport(csvText) {
-                var lines = parseCSVLines(csvText);
-                if (lines.length <= 1) return;
+                var lines = parseCSVLines(csvText.replace(/^\uFEFF/,''));
+                if (lines.length <= 1) throw Error('文件没有数据');
+                if (lines[0][6]?.includes('v3')) return importV3(lines.slice(1));
                 
                 var newRecipes = [];
                 var newDatePlans = {};
                 var newVaccines = [];
                 var newSummaries = [];
 
-                // 先读食谱再读排餐，确保批次编号与对应食谱一致；兼容旧六列 CSV。
+                // 先读菜品再读排餐，确保批次编号与对应菜品一致；兼容旧六列 CSV。
                 var rows = lines.slice(1);
                 var recipeRows = rows.filter(row => row[0].trim() === '食谱库');
                 lines = [lines[0]].concat(recipeRows, rows.filter(row => row[0].trim() !== '食谱库'));
@@ -997,15 +1142,14 @@
                     }
                 }
 
-                BatchInventory.hydrate(newRecipes,newDatePlans);
-                if (newRecipes.length > 0) recipes = newRecipes;
-                if (Object.keys(newDatePlans).length > 0) datePlans = newDatePlans;
-                if (newVaccines.length > 0) vaccineList = newVaccines;
-                if (newSummaries.length > 0) summaries = newSummaries;
-
-                saveData();
-                refreshUI();
-                alert("🎉 CSV 导入并同步成功！");
+                if(!newRecipes.length && !newVaccines.length && !newSummaries.length) throw Error('没有识别到旧版备份记录');
+                const sameLibrary = !recipeRows.length;
+                const next = {babyBirth, recipes:newRecipes.length ? newRecipes : recipes,
+                    ingredients: sameLibrary ? ingredients : [],
+                    datePlans:Object.keys(newDatePlans).length ? newDatePlans : (sameLibrary ? datePlans : {}),
+                    vaccineList:newVaccines.length ? newVaccines : vaccineList,
+                    summaries:newSummaries.length ? newSummaries : summaries};
+                importBackup(next);
             }
 
             function parseCSVLines(text) {
@@ -1029,7 +1173,7 @@
 
             // 导出/导入 JSON
             document.getElementById('btnExportData').addEventListener('click', function() {
-                var backupData = { babyBirth, recipes, datePlans, vaccineList, summaries };
+                var backupData = payload();
                 var blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
                 var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '辅食通备份_' + todayStr + '.json'; a.click();
             });
@@ -1041,43 +1185,8 @@
                 reader.onload = function(evt) {
                     try {
                         var data = JSON.parse(evt.target.result);
-                        if (data) {
-                            babyBirth = data.babyBirth || ''; 
-                            recipes = (data.recipes || []).map(r => {
-                                if (!Array.isArray(r.sideComboList)) r.sideComboList = [];
-                                return r;
-                            }); 
-                            datePlans = data.datePlans || {}; 
-                            summaries = data.summaries || [];
-                            if (data.vaccineList) vaccineList = data.vaccineList;
-                            
-                            Object.keys(datePlans).forEach(function(d) {
-                                Object.keys(datePlans[d]).forEach(function(m) {
-                                    if (!Array.isArray(datePlans[d][m])) {
-                                        datePlans[d][m] = datePlans[d][m] ? [datePlans[d][m]] : [];
-                                    }
-                                    datePlans[d][m] = datePlans[d][m].map(item => {
-                                        if (typeof item === 'number') {
-                                            return { recipeId: item, usedQty: null, selectedSideCombo: '' };
-                                        }
-                                        var combo = item.selectedSideCombo || '';
-                                        if (!combo && Array.isArray(item.sideDishes) && item.sideDishes.length > 0) {
-                                            combo = item.sideDishes.join('，');
-                                        }
-                                        return {
-                                            recipeId: item.recipeId,
-                                            usedQty: item.usedQty !== undefined ? item.usedQty : null,
-                                            selectedSideCombo: combo,
-                                            batchAllocations: item.batchAllocations
-                                        };
-                                    });
-                                });
-                            });
-
-                            saveData(); refreshUI();
-                            alert("🎉 数据恢复并同步成功！");
-                        }
-                    } catch (err) { alert("⚠️ 格式错误"); }
+                        importBackup(data);
+                    } catch (err) { alert("⚠️ 导入失败，"+err.message); }
                 };
                 reader.readAsText(file);
             });
@@ -1092,30 +1201,211 @@
                 document.getElementById('babyAgeDisplay').innerText = (years * 12 + months) + "个月" + days + "天";
             }
 
-            function switchTab(activeBtn, activeView) {
-                ['btnNavPlan', 'btnNavRecipe', 'btnNavSummary'].forEach(id => document.getElementById(id).classList.remove('active'));
-                ['planView', 'recipeView', 'summaryView'].forEach(id => document.getElementById(id).classList.remove('active'));
-                activeBtn.classList.add('active'); activeView.classList.add('active');
+            function button(text,cls,fn) {
+                const el=document.createElement('button');
+                el.type='button';
+                el.className='btn btn-sm '+cls;
+                el.textContent=text;
+                el.onclick=fn;
+                return el;
             }
-
-            document.getElementById('btnNavPlan').addEventListener('click', function() { switchTab(this, document.getElementById('planView')); });
-            document.getElementById('btnNavRecipe').addEventListener('click', function() { switchTab(this, document.getElementById('recipeView')); renderRecipes(); });
-            document.getElementById('btnNavSummary').addEventListener('click', function() { switchTab(this, document.getElementById('summaryView')); });
+            function show(id) {
+                $(id).classList.add('active');
+                $(id).querySelector('.modal-content').scrollTop=0;
+            }
+            function hide(id) {$(id).classList.remove('active');}
+            const empty = text => '<p class="batch-note empty">'+escapeHtml(text)+'</p>';
+            const timeBadge = (id,food=false) => '<span class="badge-time">🕒 最近食用 '+getEatenTimeInfo(id,food).text+'</span>';
+            const tags = ids => '<div class="ingredients-tag">'+ids.map(id=>'<span class="tag">'+escapeHtml(foodName(id))+'</span>').join('')+'</div>';
+            function switchTab(key) {
+                for(const tab of ['Plan','Recipe','Ingredient']) {
+                    $('btnNav'+tab).classList.toggle('active',tab===key);
+                    $(tab.toLowerCase()+'View').classList.toggle('active',tab===key);
+                }
+                $('btnOpenAddRecipe').textContent=key==='Ingredient' ? '＋ 食材' : '＋ 菜品';
+                refreshUI();
+                window.scrollTo(0,0);
+            }
+            for(const tab of ['Plan','Recipe','Ingredient']) $('btnNav'+tab).onclick=()=>switchTab(tab);
+            function relatedDishes(id) {
+                relatedId=id;
+                filterExpiring=filterInStock=false;
+                $('searchInput').value='';
+                $('categoryFilter').value='全部分类';
+                switchTab('Recipe');
+            }
+            function filteredFoods(search,filter) {
+                const query=normalized($(search).value), cat=$(filter).value;
+                return ingredients.filter(f=>normalized(f.name).includes(query) && (!cat || (f.category||'未分类')===cat));
+            }
+            function renderIngredients() {
+                const list=$('ingredientList');
+                list.replaceChildren();
+                for (const f of filteredFoods('ingredientSearch','ingredientFilter')) {
+                    const card=document.createElement('article');
+                    card.className='card';
+                    const count=associations.get(f.id).size;
+                    card.innerHTML='<div class="card-header"><strong class="card-title">'+escapeHtml(f.name)+'</strong>'+
+                        '<div class="badge-group">'+(f.review?'<span class="badge-nostock">待核对</span>':'')+
+                        (f.category?'<span class="badge-cat">'+escapeHtml(f.category)+'</span>':'')+'</div></div>'+
+                        '<div class="between">'+timeBadge(f.id,true)+'</div><div class="actions"></div>';
+                    card.querySelector('.between').append(button('关联 '+count+' 道菜 ›','btn-feishu related',()=>relatedDishes(f.id)));
+                    card.querySelector('.actions').append(
+                        button('📅 加入计划','btn-secondary',()=>quickPlan(f,true)),
+                        button('编辑','btn-outline',()=>openFood(f)),
+                        button('删除','btn-outline danger',()=>{
+                            if(count || allItems(datePlans).some(p=>mealIds(p).includes(f.id))) return alert('已有菜品或排餐使用此食材，请先解除关联。');
+                            if(!confirm('删除食材「'+f.name+'」？')) return;
+                            ingredients=ingredients.filter(x=>x.id!==f.id);
+                            if(relatedId===f.id) relatedId='';
+                            commit();
+                        })
+                    );
+                    list.append(card);
+                }
+                if(!list.children.length) list.innerHTML=empty(ingredients.length?'没有匹配的食材':'点击右上角「＋ 食材」添加第一样食材');
+            }
+            $('ingredientSearch').oninput=renderIngredients;
+            $('ingredientFilter').onchange=renderIngredients;
+            function openFood(f) {
+                editingFood=f;
+                $('ingredientTitle').textContent=f?'编辑食材':'新增食材';
+                $('ingredientName').value=f?.name || ($('pickerModal').classList.contains('active') ? $('pickerSearch').value.trim() : '');
+                $('ingredientCategory').value=f?.category || '';
+                show('ingredientModal');
+                $('ingredientName').focus();
+            }
+            $('cancelIngredient').onclick=()=>hide('ingredientModal');
+            function mergeFood(from,to) {
+                const remap = ids=>unique(ids.map(id=>id===from ? to : id));
+                for(const r of recipes) {
+                    r.ingredientIds=remap(r.ingredientIds);
+                    r.comboIds=r.comboIds.map(remap);
+                }
+                for(const day of Object.values(datePlans)) {
+                    for(const [meal,items] of Object.entries(day)) {
+                        const seen=new Set();
+                        day[meal]=items.filter(p=>{
+                            if(p.ingredientId) {
+                                if(p.ingredientId===from) p.ingredientId=to;
+                                if(seen.has(p.ingredientId)) return false;
+                                seen.add(p.ingredientId);
+                            } else {
+                                p.baseIds=remap(p.baseIds);
+                                p.sideIds=remap(p.sideIds);
+                            }
+                            return true;
+                        });
+                    }
+                }
+                if(relatedId===from) relatedId=to;
+                ingredients=ingredients.filter(f=>f.id!==from);
+            }
+            $('ingredientForm').onsubmit=e=>{
+                e.preventDefault();
+                const name=$('ingredientName').value.trim(), category=$('ingredientCategory').value;
+                if(!name) return alert('请填写食材名称');
+                const match=ingredients.find(f=>normalized(f.name)===normalized(name) && f!==editingFood);
+                const quick=$('pickerModal').classList.contains('active');
+                let f=editingFood || {id:newId()};
+                if(match) {
+                    if(editingFood) {
+                        if(!confirm('「'+match.name+'」已存在。要合并这两种食材及其菜品和排餐记录吗？将保留已有分类。')) return;
+                        mergeFood(editingFood.id,match.id);
+                    } else if(!quick) return alert('该食材已存在');
+                    f=match;
+                } else {
+                    Object.assign(f,{name,category,review:false});
+                    if(!editingFood) ingredients.unshift(f);
+                }
+                hide('ingredientModal');
+                if(!quick) { $('ingredientSearch').value=''; $('ingredientFilter').value=''; }
+                commit();
+                if(quick) {
+                    if(!pickerDraft.includes(f.id)) pickerDraft.push(f.id);
+                    $('pickerSearch').value=$('pickerFilter').value='';
+                    renderPicker();
+                }
+            };
+            function choice(text,note,checked,fn) {
+                const label=document.createElement('label');
+                label.className='choice';
+                label.innerHTML='<input type="checkbox"><span>'+escapeHtml(text)+'<small>'+escapeHtml(note)+'</small></span>';
+                const input=label.firstChild;
+                input.checked=checked;
+                input.onchange=()=>fn(input.checked);
+                return label;
+            }
+            function chips(box,ids,onRemove) {
+                box.replaceChildren();
+                for(const id of ids) box.append(button(foodName(id)+' ×','chip',()=>onRemove(id)));
+            }
+            function openPicker(index) {
+                picking=index;
+                pickerDraft=[...(index<0 ? mainDraft : comboDraft[index] || [])];
+                $('pickerTitle').textContent=index<0 ? '选择菜品食材' : '配菜组合 '+(index+1);
+                $('pickerSearch').value=$('pickerFilter').value='';
+                $('pickerChoices').scrollTop=0;
+                renderPicker();
+                show('pickerModal');
+            }
+            function renderPicker() {
+                const box=$('pickerChoices'), pos=box.scrollTop;
+                chips($('pickerChips'),pickerDraft,id=>{pickerDraft=pickerDraft.filter(x=>x!==id);renderPicker();});
+                $('confirmPicker').textContent='确定（'+pickerDraft.length+'）';
+                box.replaceChildren();
+                for(const f of filteredFoods('pickerSearch','pickerFilter')) {
+                    box.append(choice(f.name,f.category || '未分类',pickerDraft.includes(f.id),checked=>{
+                        pickerDraft=checked?[...pickerDraft,f.id]:pickerDraft.filter(x=>x!==f.id);
+                        renderPicker();
+                    }));
+                }
+                if(!box.children.length) box.innerHTML=empty('没有匹配项，可点右上角新建食材');
+                box.scrollTop=pos;
+            }
+            $('pickerSearch').oninput=renderPicker;
+            $('pickerFilter').onchange=renderPicker;
+            $('quickNew').onclick=()=>openFood();
+            $('chooseMain').onclick=()=>openPicker(-1);
+            $('btnAddRecipeSideComboRow').onclick=()=>openPicker(comboDraft.length);
+            $('cancelPicker').onclick=()=>hide('pickerModal');
+            $('confirmPicker').onclick=()=>{
+                if(picking<0) mainDraft=pickerDraft;
+                else if(pickerDraft.length) comboDraft[picking]=pickerDraft;
+                else comboDraft.splice(picking,1);
+                hide('pickerModal');
+                renderDraft();
+            };
+            function renderDraft() {
+                chips($('mainChips'),mainDraft,id=>{mainDraft=mainDraft.filter(x=>x!==id);renderDraft();});
+                if(!mainDraft.length) $('mainChips').innerHTML='<span class="batch-note">请选择食材，可多选</span>';
+                const box=$('recipeSideComboListContainer');
+                box.replaceChildren();
+                comboDraft.forEach((ids,i)=>{
+                    const row=document.createElement('div');
+                    row.className='combo';
+                    row.innerHTML='<div class="between"><strong style="font-size:13px">组合 '+(i+1)+'</strong><div></div></div>'+tags(ids);
+                    row.querySelector('.between div').append(
+                        button('编辑','btn-outline',()=>openPicker(i)),
+                        button('删除','btn-outline danger',()=>{comboDraft.splice(i,1);renderDraft();})
+                    );
+                    box.append(row);
+                });
+            }
 
             document.getElementById('btnSetBirth').addEventListener('click', function() { document.getElementById('babyBirthInput').value = babyBirth; document.getElementById('birthModal').classList.add('active'); });
             document.getElementById('btnCancelBirth').addEventListener('click', function() { document.getElementById('birthModal').classList.remove('active'); });
             document.getElementById('btnSaveBirth').addEventListener('click', function() { babyBirth = document.getElementById('babyBirthInput').value; saveData(); updateBabyAgeDisplay(); document.getElementById('birthModal').classList.remove('active'); });
 
-            document.getElementById('btnOpenAddRecipe').addEventListener('click', function() { openRecipeModal(); });
+            $('btnOpenAddRecipe').onclick=()=> $('ingredientView').classList.contains('active') ? openFood() : openRecipeModal();
             document.getElementById('btnCancelRecipe').addEventListener('click', function() { document.getElementById('recipeModal').classList.remove('active'); });
 
-            document.getElementById('btnOpenAddSummary').addEventListener('click', function() { document.getElementById('summaryModal').classList.add('active'); });
-            document.getElementById('btnCancelSummary').addEventListener('click', function() { document.getElementById('summaryModal').classList.remove('active'); });
+
 
             document.getElementById('btnCancelPlan').addEventListener('click', function() { document.getElementById('planModal').classList.remove('active'); });
             document.getElementById('btnCancelVaccine').addEventListener('click', function() { document.getElementById('vaccineModal').classList.remove('active'); });
 
-            // 关闭食谱详情弹窗
+            // 关闭菜品详情弹窗
             document.getElementById('btnCloseRecipeDetail').addEventListener('click', function() {
                 document.getElementById('recipeDetailModal').classList.remove('active');
             });
@@ -1189,55 +1479,26 @@
 
             // 💡 渲染久未食用智能提醒面板
             function renderNotEatenBanner() {
-                var container = document.getElementById('notEatenArea');
-                container.innerHTML = '';
-
-                var targetCategories = ['肉', '主食', '蔬菜'];
-                var longTimeRecipes = [];
-
-                recipes.forEach(function(r) {
-                    if (targetCategories.includes(r.category)) {
-                        var info = getEatenTimeInfo(r.id);
-                        if (info.days >= 7) {
-                            longTimeRecipes.push({ recipe: r, info: info });
-                        }
-                    }
-                });
-
-                if (longTimeRecipes.length === 0) return;
-
-                longTimeRecipes.sort((a, b) => b.info.days - a.info.days);
-                var displayList = longTimeRecipes.slice(0, 4);
-
-                var html = '<div class="not-eaten-container">' +
-                    '<div class="not-eaten-header">' +
-                        '<span>💡 进食建议 (久未食用提醒)</span>' +
-                        '<span style="font-size:11px; font-weight:normal; opacity:0.8;">点击可直接排餐</span>' +
-                    '</div>' +
-                    '<div class="not-eaten-tags">';
-
-                displayList.forEach(function(item) {
-                    html += `<div class="not-eaten-pill" data-id="${item.recipe.id}">
-                        <b>${item.recipe.name}</b>
-                        <small>(${item.info.text})</small>
-                    </div>`;
-                });
-
-                html += '</div></div>';
-                container.innerHTML = html;
-
-                container.querySelectorAll('.not-eaten-pill').forEach(pill => {
-                    pill.addEventListener('click', function() {
-                        var rId = parseInt(this.getAttribute('data-id'));
-                        openPlanModal(currentSelectedDate, "早餐");
-                        if (!currentModalPlanItems.some(i => i.recipeId === rId)) {
-                            currentModalPlanItems.push({ recipeId: rId, usedQty: null, selectedSideCombo: '' });
-                        }
-                        updatePlanRecipeOptions();
-                        renderModalStockInputs();
-                        renderModalSideDishInputs();
-                    });
-                });
+                const box=$('notEatenArea');
+                const candidates=(list,food)=>list.map(value=>({value,info:getEatenTimeInfo(value.id,food)}))
+                    .filter(o=>o.info.days>=7).sort((a,b)=>b.info.days-a.info.days).slice(0,4);
+                const dishes=candidates(recipes.filter(r=>dishCategories.slice(0,3).includes(r.category)),false);
+                const foods=candidates(ingredients,true);
+                if(!foods.length && !dishes.length) {box.replaceChildren();return;}
+                const food=reminderMode==='food';
+                box.innerHTML='<div class="not-eaten-container"><div class="not-eaten-header"><span>💡 久未食用提醒</span>'+
+                    '<div class="switcher"><button aria-pressed="'+!food+'">菜品</button><button aria-pressed="'+food+'">食材</button></div></div>'+
+                    '<div class="not-eaten-tags"></div></div>';
+                box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{reminderMode=i?'food':'dish';renderNotEatenBanner();});
+                const tagsBox=box.querySelector('.not-eaten-tags');
+                for(const {value,info} of food?foods:dishes) {
+                    const el=document.createElement('button');
+                    el.className='not-eaten-pill';
+                    el.innerHTML='<b>'+escapeHtml(value.name)+'</b><small>'+info.text+'</small>';
+                    el.onclick=()=>quickPlan(value,food);
+                    tagsBox.append(el);
+                }
+                if(!tagsBox.children.length) tagsBox.innerHTML='<span class="batch-note">暂无超过 7 天未食用的'+(food?'食材':'菜品')+'</span>';
             }
 
             function renderDailyMeal() {
@@ -1263,10 +1524,10 @@
                 if (displayVaccines.length > 0) {
                     displayVaccines.forEach(v => {
                         html += '<div class="vaccine-item">' +
-                            '<div><span class="vaccine-date">💉 ' + v.date + '</span><span>' + v.note + '</span></div>' +
+                            '<div><span class="vaccine-date">💉 ' + escapeHtml(v.date) + '</span><span>' + escapeHtml(v.note) + '</span></div>' +
                             '<div style="display:flex; gap:4px;">' +
-                                '<button class="btn btn-sm btn-outline btn-edit-v" data-id="' + v.id + '">✏️</button>' +
-                                '<button class="btn btn-sm btn-outline btn-del-v" data-id="' + v.id + '" style="color:#ff4d4f;">🗑️</button>' +
+                                '<button class="btn btn-sm btn-outline btn-edit-v" data-id="' + escapeHtml(v.id) + '">✏️</button>' +
+                                '<button class="btn btn-sm btn-outline btn-del-v" data-id="' + escapeHtml(v.id) + '" style="color:#ff4d4f;">🗑️</button>' +
                             '</div>' +
                         '</div>';
                     });
@@ -1315,14 +1576,30 @@
                     titleDiv.innerHTML = '<span>📌 ' + meal + '</span>';
 
                     var addBtn = document.createElement('button');
-                    addBtn.className = 'btn btn-sm btn-secondary'; addBtn.innerText = '+ 安排/编辑食物';
+                    addBtn.className = 'btn btn-sm btn-secondary'; addBtn.innerText = '+ 安排 / 编辑';
                     addBtn.addEventListener('click', function() { openPlanModal(currentSelectedDate, meal); });
                     titleDiv.appendChild(addBtn); section.appendChild(titleDiv);
 
                     if (planItems.length > 0) {
                         planItems.forEach(function(pItem, idx) {
                             var recipe = recipes.find(r => r.id === pItem.recipeId);
-                            if (recipe) {
+                    if (!recipe) {
+                        const card = document.createElement('div');
+                        card.className = 'card';
+                        const food = foodMap.get(pItem.ingredientId);
+                        const name = food ? food.name : pItem.dishName + '（已删除）';
+                        card.innerHTML = '<div class="card-header"><strong>'+escapeHtml(name)+'</strong><span class="badge-cat">'+(food ? '单独食材' : '历史菜品')+'</span></div>' +
+                            (food ? timeBadge(food.id,true) : tags(mealIds(pItem)));
+                        const remove = button('移除','btn-secondary danger',()=> {
+                            planItems.splice(idx,1);
+                            if(!planItems.length) delete dayPlan[meal];
+                            commit();
+                        });
+                        card.append(' ',remove);
+                        section.append(card);
+                        return;
+                    }
+                    if (recipe) {
                                 var card = document.createElement('div'); 
                                 card.className = 'card clickable-plan-card'; 
                                 card.style.marginBottom = '10px';
@@ -1339,7 +1616,7 @@
                                         <span>📦 剩余存量: <b>${currStockDisplay}</b></span>
                                         <div style="display:flex; align-items:center; gap:4px;">
                                             <label>本次消耗:</label>
-                                            <input type="number" class="stock-input-sm plan-used-input" min="1" value="${currentUsed}" placeholder="数量"> 份
+                                            <input type="number" class="stock-input-sm plan-used-input" min="1" value="${escapeHtml(currentUsed)}" placeholder="数量"> 份
                                             <button class="btn btn-sm btn-outline btn-save-qty" style="padding:2px 6px;">更新</button>
                                         </div>
                                     </div>
@@ -1348,24 +1625,24 @@
                                 // 需求3：排餐计划列表展示选中的配菜组合信息
                                 var sideDishHtml = '';
                                 if (pItem.selectedSideCombo) {
-                                    sideDishHtml = `<div style="font-size:12px; color:#15803D; background:#F0FDF4; padding:4px 8px; border-radius:6px; margin-top:6px; display:inline-block;">🥗 配菜：<b>${pItem.selectedSideCombo}</b></div>`;
+                                    sideDishHtml = `<div style="font-size:12px; color:#15803D; background:#F0FDF4; padding:4px 8px; border-radius:6px; margin-top:6px; display:inline-block;">🥗 配菜：<b>${escapeHtml(pItem.selectedSideCombo)}</b></div>`;
                                 }
 
                                 card.innerHTML = `
                                     <div class="card-header">
-                                        <div class="card-title">${recipe.name} <span style="font-size:11px; font-weight:normal; color:#888;">(点击看做法)</span></div>
+                                        <div class="card-title">${escapeHtml(recipe.name)} <span style="font-size:11px; font-weight:normal; color:#888;">(点击看做法)</span></div>
                                         <div class="badge-group">
-                                            ${recipe.category ? '<span class="badge-cat">' + recipe.category + '</span>' : ''}
+                                            ${recipe.category ? '<span class="badge-cat">' + escapeHtml(recipe.category) + '</span>' : ''}
                                             ${stockBadgeHtml}
                                         </div>
                                     </div>
-                                    <div class="ingredients-tag">${recipe.ingredients.split(',').map(i => '<span class="tag">' + i.trim() + '</span>').join('')}</div>
+                            ${tags(pItem.baseIds)}
                                     ${sideDishHtml}
                                     ${stockInfoHtml}
                                 `;
 
                                 card.addEventListener('click', function() {
-                                    openRecipeDetailModal(recipe);
+                                    openRecipeDetailModal(recipe,pItem);
                                 });
 
                                 var saveBtn = card.querySelector('.btn-save-qty');
@@ -1391,7 +1668,7 @@
                                 });
 
                                 var removeBtn = document.createElement('button');
-                                removeBtn.className = 'btn btn-sm btn-secondary'; removeBtn.style.marginTop = '10px'; removeBtn.style.color = '#ff4d4f'; removeBtn.innerText = '移除此食物';
+                                removeBtn.className = 'btn btn-sm btn-secondary'; removeBtn.style.marginTop = '10px'; removeBtn.style.color = '#ff4d4f'; removeBtn.innerText = '移除此菜品';
                                 (function(targetIdx, targetRecipe, targetItem) {
                                     removeBtn.addEventListener('click', function(e) {
                                         e.stopPropagation();
@@ -1403,7 +1680,7 @@
                                         if (datePlans[currentSelectedDate][meal].length === 0) {
                                             delete datePlans[currentSelectedDate][meal];
                                         }
-                                        saveData(); renderDailyMeal(); renderRecipes();
+                                commit();
                                     });
                                 })(idx, recipe, pItem);
 
@@ -1413,18 +1690,18 @@
                     } else {
                         var emptyDiv = document.createElement('div');
                         emptyDiv.style.cssText = 'background:#fff; border: 2px dashed #E5E5EA; border-radius:12px; padding:12px; text-align:center; color:#aaa; font-size:12px;';
-                        emptyDiv.innerText = '暂无排餐，点击右上角安排食物'; section.appendChild(emptyDiv);
+                        emptyDiv.innerText = '暂无排餐，点击右上角安排'; section.appendChild(emptyDiv);
                     }
 
                     container.appendChild(section);
                 });
             }
 
-            function openRecipeDetailModal(recipe) {
+            function openRecipeDetailModal(recipe,item) {
                 document.getElementById('detailRecipeName').innerText = "📖 " + recipe.name;
                 
                 var badgesContainer = document.getElementById('detailRecipeBadges');
-                var catBadge = recipe.category ? `<span class="badge-cat">${recipe.category}</span>` : '';
+                var catBadge = recipe.category ? `<span class="badge-cat">${escapeHtml(recipe.category)}</span>` : '';
                 var stockBadge = '';
                 if (recipe.stock !== null && recipe.stock !== undefined) {
                     stockBadge = recipe.stock > 0 ? `<span class="badge-stock">库存: ${recipe.stock}份</span>` : `<span class="badge-nostock">无库存</span>`;
@@ -1434,8 +1711,8 @@
 
                 badgesContainer.innerHTML = catBadge + stockBadge + eatenBadge;
 
-                document.getElementById('detailRecipeIngredients').innerText = recipe.ingredients || '未填写食材';
-                document.getElementById('detailRecipeSteps').innerText = recipe.steps || '暂无制作步骤记录';
+                $('detailRecipeIngredients').textContent = names(mealIds(item)) || '未填写食材';
+                $('detailRecipeSteps').innerHTML = linkedSteps(recipe.steps) || '暂无制作步骤记录';
 
                 document.getElementById('recipeDetailModal').classList.add('active');
             }
@@ -1467,10 +1744,10 @@
                         var div = document.createElement('div');
                         div.className = 'vaccine-item';
                         div.style.marginBottom = '8px';
-                        div.innerHTML = '<div><span class="vaccine-date">💉 ' + v.date + '</span><span>' + v.note + '</span></div>' +
+                        div.innerHTML = '<div><span class="vaccine-date">💉 ' + escapeHtml(v.date) + '</span><span>' + escapeHtml(v.note) + '</span></div>' +
                             '<div style="display:flex; gap:4px;">' +
-                                '<button class="btn btn-sm btn-outline btn-edit-v-all" data-id="' + v.id + '">✏️</button>' +
-                                '<button class="btn btn-sm btn-outline btn-del-v-all" data-id="' + v.id + '" style="color:#ff4d4f;">🗑️</button>' +
+                                '<button class="btn btn-sm btn-outline btn-edit-v-all" data-id="' + escapeHtml(v.id) + '">✏️</button>' +
+                                '<button class="btn btn-sm btn-outline btn-del-v-all" data-id="' + escapeHtml(v.id) + '" style="color:#ff4d4f;">🗑️</button>' +
                             '</div>';
                         container.appendChild(div);
                     });
@@ -1532,49 +1809,138 @@
             });
 
             // 打开排餐弹窗
-            function openPlanModal(dateStr, meal) {
-                document.getElementById('planDateSelect').value = dateStr;
-                document.getElementById('planMealSelect').value = meal;
-                document.getElementById('planCategoryFilter').value = '全部分类';
-                document.getElementById('planSearchInput').value = ''; 
-                
-                var existingItems = (datePlans[dateStr] && datePlans[dateStr][meal]) ? datePlans[dateStr][meal] : [];
-                currentModalPlanItems = existingItems.map(item => ({
-                    recipeId: item.recipeId,
-                    usedQty: item.usedQty,
-                    selectedSideCombo: item.selectedSideCombo || '',
-                    batchAllocations: BatchInventory.clone(item.batchAllocations || [])
-                }));
-                
+            let planExtra = [];
+            function newPlanItem(value,food) {
+                return food ? {ingredientId:value.id} : {
+                    recipeId:value.id, dishName:value.name, usedQty:null,
+                    baseIds:[...value.ingredientIds], sideIds:[], batchAllocations:[]
+                };
+            }
+            function quickPlan(value,food=false) {
+                openPlanModal(currentSelectedDate,'早餐',newPlanItem(value,food));
+            }
+            function openPlanModal(date,meal,extra=null) {
+                $('planDateSelect').value=date;
+                $('planMealSelect').value=meal;
+                planExtra=extra?[extra]:[];
+                readMeal();
+                setMode(extra?.ingredientId?'food':'dish');
+                show('planModal');
+            }
+            function readMeal() {
+                const date=$('planDateSelect').value,meal=$('planMealSelect').value;
+                currentModalPlanItems=copy(datePlans[date]?.[meal] || []);
+                for(const p of planExtra) {
+                    if(!currentModalPlanItems.some(x=>planKey(x)===planKey(p))) currentModalPlanItems.push(p);
+                }
+                renderSelection();
+            }
+            function setMode(mode) {
+                planMode=mode;
+                const food=mode==='food';
+                $('planDish').setAttribute('aria-pressed',String(!food));
+                $('planFood').setAttribute('aria-pressed',String(food));
+                $('planSearchInput').value='';
+                $('planSearchInput').placeholder=food?'搜索食材':'搜索菜品或食材';
+                if(food) foodOptions('planCategoryFilter');
+                else options('planCategoryFilter',dishCategories,'全部分类');
+                $('planRecipeSelect').scrollTop=0;
                 updatePlanRecipeOptions();
-                renderModalStockInputs();
-                renderModalSideDishInputs();
-                document.getElementById('planModal').classList.add('active');
             }
-
+            function matchesDish(r,query) {
+                return normalized(r.name).includes(query) || foodIds(r).some(id=>normalized(foodName(id)).includes(query));
+            }
+            function removeSelection(key) {
+                currentModalPlanItems=currentModalPlanItems.filter(x=>planKey(x)!==key);
+                planExtra=planExtra.filter(x=>planKey(x)!==key);
+                renderSelection();
+                updatePlanRecipeOptions();
+            }
             function updatePlanRecipeOptions() {
-                var categoryFilter = document.getElementById('planCategoryFilter').value;
-                var keyword = document.getElementById('planSearchInput').value.trim().toLowerCase();
-                var recipeSel = document.getElementById('planRecipeSelect');
-                
-                var filteredRecipes = recipes.filter(r => {
-                    var matchCat = (categoryFilter === '全部分类') || (r.category === categoryFilter);
-                    var matchKeyword = !keyword || r.name.toLowerCase().includes(keyword) || (r.ingredients && r.ingredients.toLowerCase().includes(keyword));
-                    return matchCat && matchKeyword;
-                });
-
-                var selectedRecipeIds = currentModalPlanItems.map(i => i.recipeId);
-
-                recipeSel.innerHTML = filteredRecipes.map(r => {
-                    var isSelected = selectedRecipeIds.includes(r.id) ? 'selected' : '';
-                    var stockInfo = r.stock !== null && r.stock !== undefined ? ` [存: ${r.stock}份]` : '';
-                    var expiryInfo = ' [' + BatchInventory.remainingText(planPreviewRecipe(r),document.getElementById('planDateSelect').value) + ']';
-                    var eatenInfo = getEatenTimeInfo(r.id);
-                    var eatenStr = ` [上次吃: ${eatenInfo.text}]`;
-
-                    return '<option value="' + r.id + '" ' + isSelected + '>' + escapeHtml(r.name + ' (' + (r.category || '未分类') + ')' + stockInfo + expiryInfo + eatenStr) + '</option>';
-                }).join('');
+                const box=$('planRecipeSelect'), pos=box.scrollTop, food=planMode==='food';
+                const cat=$('planCategoryFilter').value, query=normalized($('planSearchInput').value);
+                const list=food ? filteredFoods('planSearchInput','planCategoryFilter') :
+                    recipes.filter(r=>(!cat || cat===r.category) && matchesDish(r,query));
+                box.replaceChildren();
+                for(const value of list) {
+                    const key=(food?'i:':'r:')+value.id;
+                    const selected=currentModalPlanItems.some(p=>planKey(p)===key);
+                    let note=(value.category||'未分类')+' · '+getEatenTimeInfo(value.id,food).text;
+                    if(!food && value.stock!=null) note+=' · 存 '+value.stock+' 份 · '+BatchInventory.remainingText(planPreviewRecipe(value),$('planDateSelect').value);
+                    box.append(choice(value.name,note,selected,checked=>{
+                        if(!checked) return removeSelection(key);
+                        const p=newPlanItem(value,food);
+                        currentModalPlanItems.push(p);
+                        planExtra.push(p);
+                        renderSelection();
+                    }));
+                }
+                if(!box.children.length) box.innerHTML=empty('没有符合条件的'+(food?'食材':'菜品'));
+                box.scrollTop=pos;
             }
+            function renderSelection() {
+                const box=$('planChips');
+                box.replaceChildren();
+                for(const item of currentModalPlanItems) {
+                    const label=item.ingredientId?'🥦 '+foodName(item.ingredientId):'🍱 '+(recipes.find(r=>r.id===item.recipeId)?.name || item.dishName);
+                    box.append(button(label+' ×','chip',()=>removeSelection(planKey(item))));
+                }
+                renderModalStockInputs();
+                const sides=$('planSideDishContainer');
+                sides.replaceChildren();
+                for(const item of currentModalPlanItems) {
+                    const r=recipes.find(r=>r.id===item.recipeId);
+                    if(!r || (!r.comboIds.length && !item.sideIds.length)) continue;
+                    const row=document.createElement('div');
+                    row.className='side-dish-item-row';
+                    row.innerHTML='<b style="font-size:13px;color:#166534">'+escapeHtml(r.name)+' · 选择配菜组合</b>';
+                    const choices=[[],...r.comboIds];
+                    const same=ids=>JSON.stringify(ids)===JSON.stringify(item.sideIds);
+                    if(!choices.some(same)) choices.push(item.sideIds);
+                    choices.forEach((ids,i)=>{
+                        const label=document.createElement('label');
+                        label.className='side-combo-option';
+                        const input=document.createElement('input');
+                        input.type='radio';
+                        input.name='side_combo_'+r.id;
+                        input.checked=same(ids);
+                        input.onchange=()=>{ item.sideIds=[...ids]; };
+                        label.append(input,i===0?'不搭配配菜':(i>r.comboIds.length?'原配菜 · ':'组合 '+i+' · ')+names(ids));
+                        row.append(label);
+                    });
+                    sides.append(row);
+                }
+                sides.style.display=sides.children.length?'block':'none';
+            }
+            $('planDish').onclick=()=>setMode('dish');
+            $('planFood').onclick=()=>setMode('food');
+            $('planSearchInput').oninput=$('planCategoryFilter').onchange=()=>{
+                $('planRecipeSelect').scrollTop=0;
+                updatePlanRecipeOptions();
+            };
+            for(const id of ['planDateSelect','planMealSelect']) $(id).onchange=()=>{readMeal();updatePlanRecipeOptions();};
+            $('btnSavePlan').onclick=()=>{
+                const date=$('planDateSelect').value,meal=$('planMealSelect').value;
+                const old=datePlans[date]?.[meal] || [];
+                if(!Number.isFinite(BatchInventory.day(date))) return alert('请选择有效的排餐日期');
+                try {
+                    // 只处理消耗量发生变化的菜品。单加食材或换配菜不重新分配既有库存批次。
+                    const unchanged=new Set();
+                    for(const p of currentModalPlanItems) {
+                        const previous=old.find(x=>planKey(x)===planKey(p));
+                        if(previous && previous.usedQty===p.usedQty && !planExtra.includes(p)) unchanged.add(planKey(p));
+                    }
+                    const changed=p=>!unchanged.has(planKey(p));
+                    const result=BatchInventory.transaction(recipes,old.filter(changed),currentModalPlanItems.filter(changed),date);
+                    const saved=currentModalPlanItems.map(p=>changed(p)?result.items.shift():copy(p));
+                    recipes=result.recipes;
+                    if(saved.length) (datePlans[date] ||= {})[meal]=saved;
+                    else if(datePlans[date]) delete datePlans[date][meal];
+                    currentSelectedDate=date;
+                    hide('planModal');
+                    commit();
+                } catch(error) { alert(error.message); }
+            };
 
             // 渲染排餐弹窗中所有已选食物的消耗量输入文本框
             function renderModalStockInputs() {
@@ -1594,7 +1960,7 @@
                 container.style.display = 'block';
                 var headerTitle = document.createElement('div');
                 headerTitle.style.cssText = 'font-weight:bold; font-size:12px; margin-bottom:8px; color:#3370FF;';
-                headerTitle.innerText = '📦 食物消耗与库存设置：';
+                headerTitle.innerText = '📦 菜品消耗与库存设置：';
                 container.appendChild(headerTitle);
                 var help = document.createElement('p');
                 help.className = 'batch-note';
@@ -1617,7 +1983,7 @@
                     row.innerHTML = `
                         <span><b>${escapeHtml(r.name)}</b> <small style="color:#888;">(${escapeHtml(stockLabel)})</small></span>
                         <div>
-                            消耗 <input type="number" class="stock-input-sm modal-used-qty-input" min="1" step="1" data-id="${r.id}" value="${val}" placeholder="必填"> 份
+                            消耗 <input type="number" class="stock-input-sm modal-used-qty-input" min="1" step="1" data-id="${r.id}" value="${escapeHtml(val)}" placeholder="必填"> 份
                         </div>
                     `;
                     container.appendChild(row);
@@ -1635,379 +2001,89 @@
                 });
             }
 
-            // 需求2：渲染排餐弹窗中的配菜组合罗列与单选区域
-            function renderModalSideDishInputs() {
-                var container = document.getElementById('planSideDishContainer');
-                container.innerHTML = '';
-
-                // 过滤出有设置预设配菜组合且被选中的食物
-                var itemsWithCombos = currentModalPlanItems.map(item => {
-                    var r = recipes.find(rec => rec.id === item.recipeId);
-                    return { planItem: item, recipe: r };
-                }).filter(o => o.recipe && Array.isArray(o.recipe.sideComboList) && o.recipe.sideComboList.length > 0);
-
-                if (itemsWithCombos.length === 0) {
-                    container.style.display = 'none';
-                    return;
-                }
-
-                container.style.display = 'block';
-                var headerTitle = document.createElement('div');
-                headerTitle.style.cssText = 'font-weight:bold; font-size:12px; margin-bottom:8px; color:#166534;';
-                headerTitle.innerText = '🥗 选择预设配菜组合（单选）：';
-                container.appendChild(headerTitle);
-
-                itemsWithCombos.forEach(obj => {
-                    var r = obj.recipe;
-                    var item = obj.planItem;
-
-                    var row = document.createElement('div');
-                    row.className = 'side-dish-item-row';
-
-                    var titleSpan = document.createElement('div');
-                    titleSpan.style.cssText = 'font-size:12px; font-weight:600; color:#15803D;';
-                    titleSpan.innerText = '👉 【' + r.name + '】的配菜组合：';
-                    row.appendChild(titleSpan);
-
-                    // 增加“不选择配菜”选项
-                    var noneLabel = document.createElement('label');
-                    noneLabel.className = 'side-combo-option';
-                    var noneChecked = !item.selectedSideCombo ? 'checked' : '';
-                    noneLabel.innerHTML = `<input type="radio" name="side_combo_${r.id}" value="" ${noneChecked}> <span style="color:#888;">不搭配配菜</span>`;
-                    noneLabel.querySelector('input').addEventListener('change', function() {
-                        item.selectedSideCombo = '';
-                    });
-                    row.appendChild(noneLabel);
-
-                    // 罗列预设组合选项
-                    r.sideComboList.forEach((comboText, index) => {
-                        var comboLabel = document.createElement('label');
-                        comboLabel.className = 'side-combo-option';
-                        var isChecked = (item.selectedSideCombo === comboText) ? 'checked' : '';
-                        comboLabel.innerHTML = `<input type="radio" name="side_combo_${r.id}" value="${comboText}" ${isChecked}> <b>组合${index + 1}：</b> ${comboText}`;
-                        comboLabel.querySelector('input').addEventListener('change', function() {
-                            item.selectedSideCombo = comboText;
-                        });
-                        row.appendChild(comboLabel);
-                    });
-
-                    container.appendChild(row);
-                });
+            function openRecipeModal(r) {
+                $('recipeForm').reset();
+                $('recipeModalTitle').textContent=r?'编辑菜品':'新增菜品';
+                $('recipeEditId').value=r?.id ?? '';
+                $('recipeName').value=r?.name || '';
+                $('recipeCategory').value=dishCategories.includes(r?.category) ? r.category : '主食';
+                $('recipeSteps').value=r?.steps || '';
+                mainDraft=copy(r?.ingredientIds || []);
+                comboDraft=copy(r?.comboIds || []);
+                renderDraft();
+                renderRecipeBatchInputs(r);
+                show('recipeModal');
             }
-
-            document.getElementById('planCategoryFilter').addEventListener('change', function() {
-                syncCurrentModalSelectedRecipes();
-                updatePlanRecipeOptions();
-                renderModalStockInputs();
-                renderModalSideDishInputs();
-            });
-
-            document.getElementById('planSearchInput').addEventListener('input', function() {
-                syncCurrentModalSelectedRecipes();
-                updatePlanRecipeOptions();
-                renderModalStockInputs();
-                renderModalSideDishInputs();
-            });
-
-            document.getElementById('planRecipeSelect').addEventListener('change', function() {
-                syncCurrentModalSelectedRecipes();
-                renderModalStockInputs();
-                renderModalSideDishInputs();
-            });
-
-            ['planDateSelect','planMealSelect'].forEach(id => document.getElementById(id).addEventListener('change',function() {
-                syncCurrentModalSelectedRecipes();
-                updatePlanRecipeOptions(); renderModalStockInputs();
-            }));
-
-            function syncCurrentModalSelectedRecipes() {
-                var recipeSel = document.getElementById('planRecipeSelect');
-                var visibleOptions = Array.from(recipeSel.options);
-                var currentSelectedIds = currentModalPlanItems.map(i => i.recipeId);
-                
-                visibleOptions.forEach(opt => {
-                    var rId = parseInt(opt.value);
-                    if (opt.selected) {
-                        if (!currentSelectedIds.includes(rId)) {
-                            currentModalPlanItems.push({ recipeId: rId, usedQty: null, selectedSideCombo: '' });
-                        }
-                    } else {
-                        var idx = currentModalPlanItems.findIndex(i => i.recipeId === rId);
-                        if (idx !== -1) {
-                            currentModalPlanItems.splice(idx, 1);
-                        }
-                    }
-                });
-            }
-
-            document.getElementById('btnSavePlan').addEventListener('click', function() {
-                syncCurrentModalSelectedRecipes();
-                
-                var dateStr = document.getElementById('planDateSelect').value;
-                var meal = document.getElementById('planMealSelect').value;
-
-                var oldItems = (datePlans[dateStr] && datePlans[dateStr][meal]) ? datePlans[dateStr][meal] : [];
-                var result;
-                try {
-                    if (!Number.isFinite(BatchInventory.day(dateStr))) throw new Error('请选择有效的排餐日期。');
-                    result = BatchInventory.transaction(recipes,oldItems,currentModalPlanItems,dateStr);
-                } catch (error) { alert('⚠️ ' + error.message); return; }
-                recipes = result.recipes;
-
-                if (!datePlans[dateStr]) datePlans[dateStr] = {};
-                
-                if (currentModalPlanItems.length > 0) {
-                    datePlans[dateStr][meal] = result.items;
-                } else {
-                    delete datePlans[dateStr][meal];
-                }
-                
-                saveData(); 
-                document.getElementById('planModal').classList.remove('active'); 
-                renderDailyMeal();
-                renderRecipes();
-            });
-
-            document.getElementById('recipeCategory').addEventListener('change', function() {
-                var stockGrp = document.getElementById('stockGroup');
-                stockGrp.style.display = 'block';
-            });
-
-            // 需求1：食谱编辑弹窗中动态渲染与操作配菜组合列表
-            function renderRecipeSideComboInputs(comboList) {
-                var container = document.getElementById('recipeSideComboListContainer');
-                container.innerHTML = '';
-                
-                if (!comboList || comboList.length === 0) {
-                    comboList = [''];
-                }
-
-                comboList.forEach((text, index) => {
-                    var div = document.createElement('div');
-                    div.className = 'side-combo-input-item';
-                    div.innerHTML = `
-                        <span style="font-size:12px; font-weight:bold; color:#15803D; white-space:nowrap;">组合${index + 1}:</span>
-                        <input type="text" class="recipe-side-combo-input" value="${text}" placeholder="例如：胡萝卜，菠菜" style="padding:6px; font-size:12px;">
-                        <button type="button" class="btn btn-sm btn-outline btn-remove-combo-row" style="color:#ff4d4f; padding:4px 8px;">✕</button>
-                    `;
-                    container.appendChild(div);
-                });
-
-                container.querySelectorAll('.btn-remove-combo-row').forEach(btn => {
-                    btn.addEventListener('click', function() {
-                        this.parentElement.remove();
-                    });
-                });
-            }
-
-            document.getElementById('btnAddRecipeSideComboRow').addEventListener('click', function() {
-                var container = document.getElementById('recipeSideComboListContainer');
-                var currentRows = container.querySelectorAll('.side-combo-input-item').length;
-                var div = document.createElement('div');
-                div.className = 'side-combo-input-item';
-                div.innerHTML = `
-                    <span style="font-size:12px; font-weight:bold; color:#15803D; white-space:nowrap;">组合${currentRows + 1}:</span>
-                    <input type="text" class="recipe-side-combo-input" value="" placeholder="例如：香菇，玉米" style="padding:6px; font-size:12px;">
-                    <button type="button" class="btn btn-sm btn-outline btn-remove-combo-row" style="color:#ff4d4f; padding:4px 8px;">✕</button>
-                `;
-                div.querySelector('.btn-remove-combo-row').addEventListener('click', function() {
-                    div.remove();
-                });
-                container.appendChild(div);
-            });
-
-            function openRecipeModal(recipeToEdit) {
-                var form = document.getElementById('recipeForm'); form.reset();
-                var stockGrp = document.getElementById('stockGroup');
-                if (recipeToEdit) BatchInventory.normalizeRecipe(recipeToEdit);
-
-                if (recipeToEdit) {
-                    document.getElementById('recipeModalTitle').innerText = "✏️ 编辑食谱";
-                    document.getElementById('recipeEditId').value = recipeToEdit.id;
-                    document.getElementById('recipeName').value = recipeToEdit.name;
-                    var cat = recipeToEdit.category || '主食';
-                    document.getElementById('recipeCategory').value = cat;
-                    document.getElementById('recipeStock').value = (recipeToEdit.stock !== null && recipeToEdit.stock !== undefined) ? recipeToEdit.stock : '';
-                    document.getElementById('recipeIngredients').value = recipeToEdit.ingredients;
-                    document.getElementById('recipeSteps').value = recipeToEdit.steps;
-
-                    stockGrp.style.display = 'block';
-                    renderRecipeSideComboInputs(recipeToEdit.sideComboList || []);
-                } else {
-                    document.getElementById('recipeModalTitle').innerText = "📝 新增食谱";
-                    document.getElementById('recipeEditId').value = "";
-                    document.getElementById('recipeStock').value = "";
-                    stockGrp.style.display = 'block';
-                    renderRecipeSideComboInputs([]);
-                }
-                renderRecipeBatchInputs(recipeToEdit);
-                document.getElementById('recipeModal').classList.add('active');
-            }
-
-            // 渲染食谱灵感列表
+            $('recipeForm').onsubmit=e=>{
+                e.preventDefault();
+                const name=$('recipeName').value.trim();
+                if(!name) return alert('请填写菜品名称');
+                if(!mainDraft.length) return alert('请至少选择一种食材');
+                const id=$('recipeEditId').value;
+                let batches;
+                try {batches=readRecipeBatches();} catch(error) {return alert(error.message);}
+                const data={name,category:$('recipeCategory').value, ingredientIds:[...mainDraft],comboIds:copy(comboDraft),
+                    steps:$('recipeSteps').value,batches,stock:batches.length||recipeEditorTracked ? 0 : null};
+                if(id) Object.assign(recipes.find(r=>r.id===Number(id)),data);
+                else recipes.push({id:Date.now(),...data});
+                hide('recipeModal');
+                commit();
+            };
             function renderRecipes() {
-                recipes.forEach(BatchInventory.normalizeRecipe);
                 refreshInventoryFilters();
-                var today = getFormattedDate(new Date());
-                var query = document.getElementById('searchInput').value.toLowerCase();
-                var selectedCat = document.getElementById('categoryFilter').value;
-                var container = document.getElementById('recipeList'); container.innerHTML = '';
-
-                recipes.forEach(function(r) {
-                    var matchQuery = r.name.toLowerCase().includes(query) || r.ingredients.toLowerCase().includes(query);
-                    var matchCat = (selectedCat === '全部分类') || (r.category === selectedCat);
-
-                    var matchExpiry = !filterExpiring || BatchInventory.expiring(r,today);
-                    var matchStock = !filterInStock || r.stock > 0;
-                    if (matchQuery && matchCat && matchExpiry && matchStock) {
-                        var card = document.createElement('div'); card.className = 'card';
-                        
-                        var stepsHtml = r.steps ? 
-                            '<button class="steps-toggle-btn">📖 查看制作步骤 ▾</button>' +
-                            '<div class="steps-text">' + r.steps + '</div>' : '';
-
-                        var stockBadge = '';
-                        if (r.stock !== null && r.stock !== undefined) {
-                            stockBadge = r.stock > 0 ? `<span class="badge-stock">存量: ${r.stock}份</span>` : `<span class="badge-nostock">无库存</span>`;
-                        }
-
-                        var eatenInfo = getEatenTimeInfo(r.id);
-                        var eatenBadgeHtml = `<span class="badge-time">🕒 ${eatenInfo.text}</span>`;
-
-                        // 需求1：在食谱库展示已设置的配菜组合
-                        var combosHtml = '';
-                        if (Array.isArray(r.sideComboList) && r.sideComboList.length > 0) {
-                            combosHtml = '<div style="font-size:12px; color:#15803D; margin-top:6px; background:#F0FDF4; padding:6px; border-radius:6px;">🥗 <b>预设配菜组合：</b><br>' + 
-                                r.sideComboList.map((c, i) => `组合${i+1}: ${c}`).join('<br>') + '</div>';
-                        }
-
-                        card.innerHTML = '<div class="card-header"><div class="card-title">' + r.name + '</div>' +
-                                         '<div class="badge-group">' + (r.category ? '<span class="badge-cat">' + r.category + '</span>' : '') + stockBadge + eatenBadgeHtml + '</div></div>' +
-                                         '<div class="ingredients-tag">' + r.ingredients.split(',').map(i => '<span class="tag">🥦 ' + i.trim() + '</span>').join('') + '</div>' +
-                                         batchSummaryHtml(r) +
-                                         combosHtml +
-                                         stepsHtml;
-
-                        if (r.steps) {
-                            var toggleBtn = card.querySelector('.steps-toggle-btn');
-                            var stepsContent = card.querySelector('.steps-text');
-                            toggleBtn.addEventListener('click', function() {
-                                var isHidden = stepsContent.style.display === '' || stepsContent.style.display === 'none';
-                                stepsContent.style.display = isHidden ? 'block' : 'none';
-                                toggleBtn.innerHTML = isHidden ? '📖 收起制作步骤 ▴' : '📖 查看制作步骤 ▾';
-                            });
-                        }
-
-                        var btnGroup = document.createElement('div'); btnGroup.style.cssText = 'display:flex; gap:8px; margin-top:12px;';
-
-                        var planBtn = document.createElement('button'); planBtn.className = 'btn btn-sm btn-secondary'; planBtn.innerText = '📅 加入计划';
-                        planBtn.addEventListener('click', function() { 
-                            openPlanModal(currentSelectedDate, "早餐"); 
-                            if (!currentModalPlanItems.some(i => i.recipeId === r.id)) {
-                                currentModalPlanItems.push({ recipeId: r.id, usedQty: null, selectedSideCombo: '' });
-                            }
-                            updatePlanRecipeOptions();
-                            renderModalStockInputs();
-                            renderModalSideDishInputs();
-                        });
-
-                        var editBtn = document.createElement('button'); editBtn.className = 'btn btn-sm btn-outline'; editBtn.innerText = '✏️ 编辑';
-                        editBtn.addEventListener('click', function() { openRecipeModal(r); });
-
-                        var delBtn = document.createElement('button'); delBtn.className = 'btn btn-sm btn-secondary'; delBtn.style.color = '#ff4d4f'; delBtn.innerText = '删除';
-                        delBtn.addEventListener('click', function() {
-                            if (confirm("确定删除此食谱吗？")) {
-                                recipes = recipes.filter(item => item.id !== r.id);
-                                saveData(); renderRecipes(); renderDailyMeal();
-                            }
-                        });
-
-                        btnGroup.appendChild(planBtn); btnGroup.appendChild(editBtn); btnGroup.appendChild(delBtn);
-                        card.appendChild(btnGroup); container.appendChild(card);
+                const bar=$('relatedFilter');
+                bar.hidden=!relatedId;
+                bar.replaceChildren();
+                if(relatedId) bar.append('关联食材 · '+foodName(relatedId),
+                    button('清除筛选 ×','btn-outline',()=>{relatedId='';renderRecipes();}));
+                const box=$('recipeList');
+                box.replaceChildren();
+                const category=$('categoryFilter').value,query=normalized($('searchInput').value);
+                for(const r of recipes) {
+                    if(relatedId && !associations.get(relatedId)?.has(r.id)) continue;
+                    if(category!=='全部分类' && category!==r.category) continue;
+                    if(!matchesDish(r,query) || (filterExpiring && !BatchInventory.expiring(r,todayStr)) || (filterInStock && !(r.stock>0))) continue;
+                    const card=document.createElement('article');
+                    card.className='card';
+                    const stock=r.stock==null?'':r.stock>0?'<span class="badge-stock">存量 '+r.stock+' 份</span>':'<span class="badge-nostock">无库存</span>';
+                    card.innerHTML='<div class="card-header"><strong class="card-title">'+escapeHtml(r.name)+'</strong>'+
+                        '<div class="badge-group"><span class="badge-cat">'+escapeHtml(r.category)+'</span>'+stock+timeBadge(r.id)+'</div></div>'+
+                        tags(r.ingredientIds)+batchSummaryHtml(r);
+                    if(r.comboIds.length) {
+                        const sides=document.createElement('div');
+                        sides.className='side-dish-box batch-note';
+                        sides.innerHTML='<b style="color:#15803D">🥗 预设配菜组合</b>'+
+                            r.comboIds.map((ids,i)=>'<div>组合 '+(i+1)+' · '+escapeHtml(names(ids))+'</div>').join('');
+                        card.append(sides);
                     }
-                });
-                if (!container.children.length) container.innerHTML = '<p class="batch-note" style="text-align:center; padding:24px;">没有符合当前筛选条件的食物</p>';
-            }
-
-            document.getElementById('recipeForm').addEventListener('submit', function(e) {
-                e.preventDefault();
-                var editId = document.getElementById('recipeEditId').value;
-                var categoryVal = document.getElementById('recipeCategory').value;
-                var batches;
-                try { batches = readRecipeBatches(); } catch (error) { alert('⚠️ ' + error.message); return; }
-                var stockVal = batches.length ? batches.reduce((n,b) => n + b.stock,0) : recipeEditorTracked ? 0 : null;
-
-                // 收集预设配菜组合
-                var comboInputs = document.querySelectorAll('.recipe-side-combo-input');
-                var sideComboList = [];
-                comboInputs.forEach(input => {
-                    var val = input.value.trim();
-                    if (val) sideComboList.push(val);
-                });
-
-                var recipeData = {
-                    name: document.getElementById('recipeName').value,
-                    category: categoryVal,
-                    ingredients: document.getElementById('recipeIngredients').value,
-                    steps: document.getElementById('recipeSteps').value,
-                    stock: stockVal,
-                    batches: batches,
-                    sideComboList: sideComboList
-                };
-
-                if (editId) {
-                    var idNum = parseInt(editId);
-                    var idx = recipes.findIndex(r => r.id === idNum);
-                    if (idx !== -1) recipes[idx] = Object.assign({ id: idNum }, recipeData);
-                } else {
-                    recipeData.id = Date.now();
-                    recipes.push(recipeData);
+                    if(r.steps) {
+                        const toggle=document.createElement('button'), text=document.createElement('div');
+                        toggle.className='steps-toggle-btn';
+                        toggle.textContent='📖 查看制作步骤 ▾';
+                        text.className='steps-text';
+                        text.innerHTML=linkedSteps(r.steps);
+                        toggle.onclick=()=>{
+                            const expand=text.style.display!=='block';
+                            text.style.display=expand?'block':'none';
+                            toggle.textContent=expand?'📖 收起制作步骤 ▴':'📖 查看制作步骤 ▾';
+                        };
+                        card.append(toggle,text);
+                    }
+                    const actions=document.createElement('div');
+                    actions.className='actions';
+                    actions.append(button('📅 加入计划','btn-secondary',()=>quickPlan(r)),
+                        button('编辑','btn-outline',()=>openRecipeModal(r)),
+                        button('删除','btn-outline danger',()=>{
+                            const used=allItems(datePlans).some(item=>item.recipeId===r.id);
+                            if(!confirm('删除「'+r.name+'」？'+(used?'排餐记录将保留，库存和做法将删除。':''))) return;
+                            recipes=recipes.filter(x=>x.id!==r.id);
+                            commit();
+                        }));
+                    card.append(actions);
+                    box.append(card);
                 }
-
-                saveData();
-                document.getElementById('recipeModal').classList.remove('active');
-                document.getElementById('recipeForm').reset();
-                renderRecipes(); renderDailyMeal();
-            });
-
-            function renderSummaries() {
-                var container = document.getElementById('summaryList'); container.innerHTML = '';
-                if (summaries.length === 0) {
-                    container.innerHTML = '<div style="text-align:center; padding:30px; color:#aaa; font-size:13px;">暂无月龄小结，点击右上角添加</div>';
-                    return;
-                }
-
-                summaries.forEach(function(s, index) {
-                    var card = document.createElement('div'); card.className = 'card';
-                    card.innerHTML = '<div class="card-header"><div class="card-title">' + s.stage + '</div></div>' +
-                                     '<div style="font-size:13px; color:#555; margin-bottom:6px;"><b>🥦 新解锁食材：</b>' + (s.foods || '无') + '</div>' +
-                                     '<div style="font-size:13px; color:#666; line-height:1.5; white-space:pre-line; border-top:1px dashed #eee; padding-top:8px;"><b>📝 总结与心得：</b>\n' + s.notes + '</div>';
-
-                    var delBtn = document.createElement('button'); delBtn.className = 'btn btn-sm btn-secondary'; delBtn.style.cssText = 'margin-top:10px; color:#ff4d4f;'; delBtn.innerText = '删除小结';
-                    delBtn.addEventListener('click', function() {
-                        if (confirm("确定删除这条月龄小结吗？")) {
-                            summaries.splice(index, 1);
-                            saveData(); renderSummaries();
-                        }
-                    });
-
-                    card.appendChild(delBtn); container.appendChild(card);
-                });
+                if(!box.children.length) box.innerHTML=empty('没有符合当前筛选条件的菜品');
             }
-
-            document.getElementById('summaryForm').addEventListener('submit', function(e) {
-                e.preventDefault();
-                var newSummary = {
-                    stage: document.getElementById('summaryStage').value,
-                    foods: document.getElementById('summaryNewFoods').value,
-                    notes: document.getElementById('summaryNotes').value
-                };
-                summaries.unshift(newSummary);
-                saveData();
-                document.getElementById('summaryModal').classList.remove('active');
-                document.getElementById('summaryForm').reset();
-                renderSummaries();
-            });
 
             document.getElementById('searchInput').addEventListener('input', renderRecipes);
             document.getElementById('categoryFilter').addEventListener('change', renderRecipes);
@@ -2019,12 +2095,13 @@
             // 页面跨午夜或从后台返回时，重新按当前自然日计算到期提醒。
             function refreshExpiryOnDateChange() {
                 var now = getFormattedDate(new Date());
-                if (now !== todayStr) { todayStr = now; renderRecipes(); }
+                if (now !== todayStr) { todayStr = now; indexData(); refreshUI(); }
             }
             document.addEventListener('visibilitychange',function() { if (!document.hidden) refreshExpiryOnDateChange(); });
             setInterval(refreshExpiryOnDateChange,60000);
 
             // 初始化加载数据
+            const initialData = copy(payload());
             loadDataFromCloud();
         });
     </script>
